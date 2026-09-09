@@ -33,6 +33,8 @@ dist/
 dist-ssr/
 build/
 .vite/
+.next/
+out/
 
 # ---------- Logs ----------
 logs/
@@ -59,4 +61,12 @@ desktop.ini
 # ---------- Tooling caches ----------
 .eslintcache
 .cache/
+.turbo/
+.parcel-cache/
 coverage/
+
+# ---------- Temporary / scratch ----------
+*.tmp
+*.bak
+*.orig
+*.rej
