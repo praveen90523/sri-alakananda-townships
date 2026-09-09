@@ -1,0 +1,20 @@
+# robots.txt — Sri Alakananda Township Pvt. Ltd.
+# https://www.srialakanandatownship.in/
+
+User-agent: *
+Allow: /
+
+# Nothing is disallowed on purpose.
+#
+# In particular /assets/ is NOT blocked. This is a JavaScript-rendered
+# site, so Google has to fetch the CSS and JS bundles to see any of the
+# content at all. Blocking them — a common "tidy up robots.txt" mistake —
+# would leave the crawler looking at an empty <div id="root">.
+#
+# AI and answer-engine crawlers (GPTBot, ClaudeBot, PerplexityBot,
+# Google-Extended and the rest) are covered by the wildcard above and are
+# allowed. There is deliberately no ai.txt, llms.txt or similar file:
+# none is required by any search or AI provider, and none affects
+# ranking or inclusion.
+
+Sitemap: https://www.srialakanandatownship.in/sitemap.xml

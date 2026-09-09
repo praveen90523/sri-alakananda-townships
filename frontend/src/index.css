@@ -1,0 +1,749 @@
+/* Fonts are linked from index.html, not @import-ed here. An @import
+   inside the stylesheet cannot begin downloading until this file has
+   itself been fetched and parsed, which delays every heading on the
+   page by a full round trip. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   GLOBAL DESIGN TOKENS — single source of truth.
+   Mirrors tailwind.config.js so plain CSS and utility classes
+   can never drift apart. Nothing in a component may declare a
+   colour, font family, radius or shadow outside these.
+   ============================================================ */
+:root {
+  /* ---- Brand ---- */
+  --primary-navy:       #0D1B4B;
+  --primary-navy-hover: #1B2E70;
+  --primary-navy-deep:  #081235;
+  --accent-gold:        #D4A72C;
+  --accent-gold-soft:   #E3C05C;
+
+  /* ---- WhatsApp — native, never rebranded ---- */
+  --whatsapp-green: #25D366;
+  --whatsapp-teal:  #128C7E;
+  --whatsapp-dark:  #075E54;
+
+  /* ---- Social platform brand colours ----
+     Used only by the social icons (footer, Contact page). A social
+     icon repainted in the site's navy stops being recognisable as
+     that platform, so each keeps its own published brand value. */
+  --social-facebook: #1877F2;
+  --social-youtube:  #FF0000;
+  --social-linkedin: #0A66C2;
+  /* Instagram publishes a gradient rather than one flat colour. */
+  --social-instagram-from: #F9CE34;
+  --social-instagram-via:  #EE2A7B;
+  --social-instagram-to:   #6228D7;
+
+  /* ---- Surfaces & text ---- */
+  --white:            #FFFFFF;
+  --background-light: #F8F7F2;
+  --surface-tint:     #F1F4FA;
+  --border-subtle:    #E4E8EF;
+  --text-secondary:   #5F7187;
+  --danger:           #C0392B;
+  --text-on-dark:     #C7D2E4;
+
+  /* ---- Radius ---- */
+  --radius-control: 6px;
+  --radius-card:    10px;
+  --radius-panel:   14px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-brand-canvas font-sans text-[15px] font-normal leading-[1.7] text-brand-muted antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  /* Playfair Display at 600 for every editorial heading, site-wide. */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-semibold text-brand-navy;
+    letter-spacing: -0.01em;
+  }
+  h1 { @apply text-[2.125rem] leading-[1.14] sm:text-[2.75rem] lg:text-[3.25rem]; }
+  h2 { @apply text-[1.75rem] leading-[1.2] sm:text-[2.125rem] lg:text-[2.375rem]; }
+  h3 { @apply text-[1.25rem] leading-[1.3] sm:text-[1.375rem]; }
+  h4 { @apply text-[1.0625rem] leading-[1.35]; }
+
+  p, li, dd, label, input, select, textarea, button {
+    @apply font-sans;
+  }
+
+  strong, b { @apply font-semibold text-brand-navy; }
+
+  ::selection {
+    background: var(--primary-navy);
+    color: var(--white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* ------------------------------------------------------------
+     LAYOUT
+     ------------------------------------------------------------ */
+  /* ONE horizontal frame for the whole site. Header, every page
+     section and the footer all compose from these two, so the left
+     content edge is identical on every band at every breakpoint.
+     Before this, the header (px-4/6), page content (px-5/8/14) and
+     the footer (px-6/10/14) each ran their own ramp — at 1920 that
+     put four different left edges on one page. */
+  .container-x { @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-14; }
+
+  /* Reading-width variant for form / long-copy pages (Contact, Ind. Houses).
+     Same gutter ramp as .container-x so the two never disagree at a
+     breakpoint — only the max width differs. */
+  .container-narrow { @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-14; }
+
+  .section-pad { @apply py-14 sm:py-20; }
+  /* Tighter rhythm for strips that sit between two full sections. */
+  .section-pad-sm { @apply py-11 sm:py-14; }
+
+  /* ------------------------------------------------------------
+     BUTTONS — ONE global system.
+     Every CTA on every page composes from these. Same height,
+     padding, radius, font, weight, tracking and transition.
+     No gradients, no heavy shadows, no per-page colours.
+     ------------------------------------------------------------ */
+  .btn {
+    @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-control px-6
+           font-sans text-[12.5px] font-semibold uppercase leading-none tracking-[0.08em]
+           transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-brand-gold focus-visible:ring-offset-2;
+  }
+  .btn-sm { @apply h-10 gap-1.5 px-5 text-[11.5px]; }
+
+  /* Primary — navy fill, white text, lighter navy on hover. */
+  .btn-primary   { @apply btn bg-brand-navy text-white hover:bg-brand-navy-hover; }
+
+  /* Secondary — white fill, navy border, faint blue tint on hover. */
+  .btn-secondary { @apply btn border border-brand-navy bg-white text-brand-navy hover:bg-brand-tint; }
+
+  /* Accent — gold. Reserved for the rare CTA that genuinely needs it. */
+  .btn-accent    { @apply btn bg-brand-gold text-brand-navy hover:bg-brand-gold-soft; }
+
+  /* WhatsApp — native green, never restyled. */
+  .btn-whatsapp  { @apply btn bg-whatsapp-green text-white hover:bg-whatsapp-teal active:bg-whatsapp-dark; }
+
+  /* Secondary variant for use on navy sections. */
+  .btn-on-dark   { @apply btn border border-white/40 bg-transparent text-white hover:bg-white hover:text-brand-navy; }
+
+  /* ------------------------------------------------------------
+     SOCIAL ICONS — footer and Contact page.
+     One circular footprint, one hover behaviour, five different
+     brand fills. The circle carries the platform colour and the
+     glyph sits on it in white, which is how each platform presents
+     its own mark; hovering lifts the circle very slightly and
+     deepens the fill rather than changing what it is.
+
+     The site's navy/gold identity is untouched by these — they are
+     the only place on the site a non-brand colour is allowed.
+     ------------------------------------------------------------ */
+  .social-icon {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white
+           shadow-soft transition-all duration-200 ease-premium
+           hover:-translate-y-0.5 hover:shadow-card
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70
+           focus-visible:ring-offset-2 focus-visible:ring-offset-transparent
+           motion-reduce:transform-none;
+  }
+  /* Larger footprint for the Contact page's labelled channel rows. */
+  .social-icon-lg { @apply h-10 w-10; }
+
+  .social-instagram {
+    background-image: linear-gradient(
+      45deg,
+      var(--social-instagram-from) 0%,
+      var(--social-instagram-via) 50%,
+      var(--social-instagram-to) 100%
+    );
+  }
+  .social-instagram:hover { filter: saturate(1.15) brightness(0.95); }
+
+  .social-facebook  { background-color: var(--social-facebook); }
+  .social-facebook:hover  { background-color: #0F5FCC; }
+
+  .social-youtube   { background-color: var(--social-youtube); }
+  .social-youtube:hover   { background-color: #D40000; }
+
+  .social-linkedin  { background-color: var(--social-linkedin); }
+  .social-linkedin:hover  { background-color: #08528F; }
+
+  .social-whatsapp  { background-color: var(--whatsapp-green); }
+  .social-whatsapp:hover  { background-color: var(--whatsapp-teal); }
+
+  /* Inline text CTA ("View Details", "View All Projects"). */
+  .link-cta {
+    @apply inline-flex items-center gap-1.5 font-sans text-[11.5px] font-semibold uppercase
+           tracking-[0.12em] text-brand-navy transition-all duration-200
+           hover:gap-2.5 hover:text-brand-navy-hover;
+  }
+
+  /* ------------------------------------------------------------
+     SECTION HEADING SYSTEM — eyebrow · title · lede.
+     Used identically on every page.
+     ------------------------------------------------------------ */
+  .eyebrow {
+    @apply font-sans text-[13px] font-semibold uppercase tracking-[0.16em] text-brand-gold sm:text-[14.5px];
+  }
+  .section-title {
+    @apply font-serif text-[1.75rem] font-semibold leading-[1.2] text-brand-navy sm:text-[2.125rem] lg:text-[2.375rem];
+  }
+  .section-title-sm {
+    @apply font-serif text-[1.5rem] font-semibold leading-[1.25] text-brand-navy sm:text-[1.75rem];
+  }
+  .section-lede {
+    @apply font-sans text-[15px] font-normal leading-[1.7] text-brand-muted sm:text-base;
+  }
+  /* Small gold hairline used under headings and in the footer. */
+  .rule-accent { @apply block h-px w-10 bg-brand-gold; }
+
+  /* ------------------------------------------------------------
+     CARDS & SURFACES
+     ------------------------------------------------------------ */
+  .card {
+    @apply rounded-card border border-brand-border bg-white shadow-soft transition-all duration-300;
+  }
+  .card-interactive {
+    @apply hover:-translate-y-1 hover:border-brand-navy/25 hover:shadow-card-hover;
+  }
+  .panel {
+    @apply rounded-panel border border-brand-border bg-white shadow-soft;
+  }
+
+  /* ------------------------------------------------------------
+     MEDIA FRAME — one treatment for every editorial photograph so
+     no two sections crop or round an image differently. The inner
+     <img> is always object-cover, so a wrong-ratio source is
+     cropped rather than stretched — nothing ever distorts.
+     ------------------------------------------------------------ */
+  .media-frame {
+    @apply relative overflow-hidden rounded-panel border border-brand-border bg-brand-tint shadow-card;
+  }
+  .media-frame img { @apply h-full w-full object-cover; }
+
+  /* Slow, barely-there zoom when the surrounding group is hovered. */
+  .media-zoom img {
+    @apply transition-transform duration-[900ms] ease-premium;
+  }
+  .media-zoom:hover img { @apply scale-[1.04]; }
+
+  /* ------------------------------------------------------------
+     ICON TILE — the square behind a feature / step / amenity icon.
+     Replaces the bare floating icons so every icon sits on the
+     same footprint and the grid reads as a grid.
+     ------------------------------------------------------------ */
+  .icon-tile {
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-card
+           border border-brand-border bg-white text-brand-navy shadow-soft
+           transition-all duration-300 ease-premium;
+  }
+  .group:hover .icon-tile {
+    @apply border-brand-navy/25 bg-brand-navy text-white;
+  }
+  /* On navy sections the tile inverts. */
+  .icon-tile-dark {
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-card
+           border border-white/15 bg-white/[0.07] text-brand-gold;
+  }
+
+  /* ------------------------------------------------------------
+     FEATURE CARD — About / Process / Trust tiles on the home page.
+     ------------------------------------------------------------ */
+  /* NOTE: `group` is NOT applied here. Tailwind cannot @apply a
+     variant-marker class, and the moment this component was actually
+     used the build failed on it. Add `group` alongside `feature-card`
+     in the markup where a child needs group-hover (the icon tile does). */
+  .feature-card {
+    @apply flex h-full flex-col gap-4 rounded-card border border-brand-border
+           bg-white p-6 shadow-soft transition-all duration-300 ease-premium
+           hover:-translate-y-1 hover:border-brand-navy/20 hover:shadow-card-hover sm:p-7;
+  }
+  .feature-title {
+    @apply font-serif text-[19px] font-semibold leading-snug text-brand-navy;
+  }
+  .feature-body {
+    @apply text-[14.5px] leading-[1.7] text-brand-muted;
+  }
+
+  /* ------------------------------------------------------------
+     FORM FEEDBACK — validation + success messaging on the enquiry
+     forms. Error text never relies on colour alone; each field
+     also gets aria-invalid and a described-by message.
+     ------------------------------------------------------------ */
+  .field-error {
+    @apply border-brand-danger bg-brand-danger-tint
+           focus:border-brand-danger focus:ring-brand-danger/15;
+  }
+  /* Paired with aria-invalid + aria-describedby on the input, so the
+     error is never signalled by colour alone. */
+  .field-msg {
+    @apply mt-1.5 block text-[12.5px] font-medium leading-snug text-brand-danger;
+  }
+
+  /* ------------------------------------------------------------
+     STATISTICS — compact, elegant, never decorative.
+     Number 28px mobile / 38px desktop at weight 600.
+     Label Inter 500 at 13–14px, line-height 1.4, single line
+     wherever the label naturally fits.
+     ------------------------------------------------------------ */
+  /* Was font-serif. Playfair cannot align digits (see the numeric
+     block above), which is exactly wrong for a row of statistics. */
+  .stat-value {
+    @apply numeric-display block text-[28px] leading-none text-white sm:text-[34px] lg:text-[38px];
+  }
+  .stat-label {
+    @apply mt-1.5 block font-sans text-[13px] font-medium leading-[1.4] text-white sm:text-[14px];
+  }
+
+  /* ------------------------------------------------------------
+     FORMS
+     ------------------------------------------------------------ */
+  /* 16px on phones, 14px from `sm` up. Below 16px, iOS Safari zooms the
+     whole page when a field takes focus — which is itself a viewport
+     bug: the layout scales up and the visitor is left panning
+     horizontally through a form that fitted perfectly a moment ago.
+     The desktop size is unchanged. */
+  .field {
+    @apply w-full rounded-control border border-brand-border bg-white px-4 py-3 font-sans text-base
+           text-brand-navy transition-colors placeholder:text-brand-muted/70
+           focus:border-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-navy/10
+           sm:text-sm;
+  }
+  .field-label {
+    @apply font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-muted;
+  }
+
+  /* ------------------------------------------------------------
+     HERO IMAGE TREATMENT
+     The photograph stays bright and untinted. Readability comes
+     from a soft, localized scrim that fades to fully transparent
+     well before the edges of the frame — never a full colour wash.
+     ------------------------------------------------------------ */
+  .hero-media { @apply absolute inset-0 h-full w-full object-cover; }
+
+  .hero-scrim-bottom {
+    background: linear-gradient(
+      to top,
+      rgba(8, 18, 53, 0.62) 0%,
+      rgba(8, 18, 53, 0.34) 26%,
+      rgba(8, 18, 53, 0.08) 55%,
+      rgba(8, 18, 53, 0) 78%
+    );
+  }
+
+  /* Narrow viewports put the copy across the full frame, so the scrim
+     becomes a horizontal band behind the text — the top and bottom of
+     the photograph stay completely clear. */
+  .hero-scrim-left {
+    background: linear-gradient(
+      to bottom,
+      rgba(8, 18, 53, 0.28) 0%,
+      rgba(8, 18, 53, 0.72) 22%,
+      rgba(8, 18, 53, 0.78) 55%,
+      rgba(8, 18, 53, 0.62) 84%,
+      rgba(8, 18, 53, 0.3) 100%
+    );
+  }
+
+  @media (min-width: 1024px) {
+    /* From laptop up the copy is confined to the left column, so the
+       scrim is too — the right two-thirds of the image is untouched. */
+    .hero-scrim-left {
+      background: linear-gradient(
+        to right,
+        rgba(8, 18, 53, 0.86) 0%,
+        rgba(8, 18, 53, 0.66) 30%,
+        rgba(8, 18, 53, 0.28) 58%,
+        rgba(8, 18, 53, 0) 82%
+      );
+    }
+  }
+
+  .hero-scrim-center {
+    background:
+      radial-gradient(
+        ellipse 82% 74% at 50% 52%,
+        rgba(8, 18, 53, 0.74) 0%,
+        rgba(8, 18, 53, 0.56) 45%,
+        rgba(8, 18, 53, 0.28) 76%,
+        rgba(8, 18, 53, 0.12) 100%
+      ),
+      linear-gradient(to bottom, rgba(8, 18, 53, 0.35), rgba(8, 18, 53, 0.35));
+  }
+}
+
+/* ============================================================
+   MOTION — Projects experience
+   Reveal + parallax run on transform/opacity only, driven by an
+   IntersectionObserver (see src/hooks/useInView.js). No animation
+   library is involved and nothing here fires more than once.
+   ============================================================ */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+    transition:
+      opacity 700ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  .reveal-fade  { transform: none; }
+  .reveal-left  { transform: translate3d(-24px, 0, 0); }
+  .reveal-zoom  { transform: scale(1.04); }
+
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+  }
+  /* Once a reveal has played, drop the hint so scrolling stays cheap. */
+  .reveal-done { will-change: auto; }
+
+  /* Cards fading out and back in while a filter or tab changes. */
+  .grid-swap {
+    transition:
+      opacity 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .grid-swap-out { opacity: 0; transform: translate3d(0, 10px, 0); }
+
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .reveal,
+  .reveal-fade,
+  .reveal-left,
+  .reveal-zoom {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .grid-swap,
+  .grid-swap-out {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .reveal-immediate {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   PREMIUM LAYER — added for the sales-platform redesign.
+
+   Everything below composes the SAME tokens declared at the top
+   of this file and in tailwind.config.js. No new colour, font,
+   radius or shadow is introduced here; these are named
+   compositions so a page never hand-rolls a card, a chip or a
+   spec tile of its own again.
+
+   Read this as the vocabulary the redesigned Header, Home page,
+   ProjectCard and ProjectDetail are written in.
+   ============================================================ */
+@layer components {
+  /* ------------------------------------------------------------
+     RHYTHM — one more step above .section-pad for the few bands
+     that carry a whole idea (hero-adjacent, final CTA, feature
+     spreads). Nothing else may invent its own py-*.
+     ------------------------------------------------------------ */
+  .section-pad-lg { @apply py-16 sm:py-24 lg:py-28; }
+
+  /* ------------------------------------------------------------
+     TYPOGRAPHY — two display sizes above the global h1/h2, used
+     only by heroes and the final CTA. Everything else keeps the
+     base scale in @layer base.
+     ------------------------------------------------------------ */
+  .display-1 {
+    @apply font-serif text-[2rem] font-semibold leading-[1.08] tracking-[-0.02em] text-white
+           min-[380px]:text-[2.25rem] sm:text-[3rem] lg:text-[3.75rem] xl:text-[4rem];
+  }
+  .display-2 {
+    @apply font-serif text-[1.875rem] font-semibold leading-[1.12] tracking-[-0.015em]
+           sm:text-[2.5rem] lg:text-[3rem];
+  }
+  /* Eyebrow that sits on a dark ground — same metrics, gold stays. */
+  /* Half a pixel under .eyebrow on purpose: gold on navy blooms
+     optically, so matching the light-ground size makes it read larger
+     than its sibling rather than equal to it. */
+  .eyebrow-on-dark {
+    @apply font-sans text-[12.5px] font-semibold uppercase tracking-[0.18em] text-brand-gold sm:text-[14px];
+  }
+  /* Lede on a navy band. */
+  .lede-on-dark { @apply text-[15px] leading-[1.75] text-brand-on-dark sm:text-[16.5px]; }
+
+  /* A gold hairline that reads as a rule rather than a dash. */
+  .rule-accent-lg { @apply block h-px w-16 bg-brand-gold; }
+
+  /* ------------------------------------------------------------
+     BUTTONS — two additions to the existing system, no new colours.
+     ------------------------------------------------------------ */
+  /* Larger footprint for hero and final-CTA rows. Composes .btn,
+     so radius, tracking and focus ring are unchanged. */
+  .btn-lg { @apply h-12 px-7 text-[12.5px] sm:h-[52px] sm:px-9 sm:text-[13px]; }
+
+  /* Solid white on a navy or photographic ground — the primary CTA
+     when the surface behind it is already navy. */
+  .btn-on-light { @apply btn bg-white text-brand-navy hover:bg-brand-tint; }
+
+  /* Circular icon-only control — a quick-contact or utility action
+     that must not compete with a labelled CTA beside it. Currently
+     unreferenced (the header's call/WhatsApp moved into the utility
+     strip as labelled links), so Tailwind drops it from the bundle;
+     it stays declared because it is the ONE shape such a control may
+     take if one is added back. */
+  .icon-btn {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full
+           border border-brand-border bg-white text-brand-navy transition-colors duration-200
+           hover:border-brand-navy hover:bg-brand-navy hover:text-white
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold
+           focus-visible:ring-offset-2;
+  }
+
+  /* ------------------------------------------------------------
+     NUMERIC TYPOGRAPHY
+
+     On a plotted-development site the numbers ARE the product —
+     acres, plot counts, road widths, L.P. numbers. They were being
+     set in Playfair Display, and measurement (Chrome, 48px, weight
+     600) shows why that read as inconsistent:
+
+       Playfair  "1111111111" = 182px   "0000000000" = 302px
+       Inter     "1111111111" = 203px   "0000000000" = 317px
+       Inter + tabular-nums   = 310.5px BOTH
+
+     Playfair's "1" is roughly 40% the width of its "0", and it
+     ships NO `tnum` feature — applying tabular-nums to it changes
+     nothing at all. So a column of stat tiles or a spec table set
+     in Playfair can never align, and its hairline "1" looks weak
+     at 12–17px. Inter has real tabular figures.
+
+     Hence the rule: PROSE and NAMES stay Playfair; anything that is
+     DATA is set in Inter with tabular lining figures.
+
+       .numeric          the feature switch on its own, for adding
+                         to an existing typographic style
+       .numeric-display  large statistics — 26px and up
+       .numeric-data     spec tiles, table cells, card figures
+       .numeric-meta     L.P. numbers, survey refs, counts, phone
+
+     Running text keeps proportional figures: tabular numerals in a
+     paragraph leave visible gaps around every "1".
+     ------------------------------------------------------------ */
+  .numeric {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "kern" 1, "liga" 1, "tnum" 1, "lnum" 1;
+  }
+
+  .numeric-display {
+    @apply font-sans font-semibold;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "kern" 1, "liga" 1, "tnum" 1, "lnum" 1;
+    letter-spacing: -0.022em;
+  }
+
+  .numeric-data {
+    @apply font-sans font-semibold;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "kern" 1, "liga" 1, "tnum" 1, "lnum" 1;
+    letter-spacing: -0.01em;
+  }
+
+  /* A phone number is read aloud and dialled, so it never wraps and
+     never carries display tracking. This sits after .btn in the
+     cascade specifically so it can relax the 0.08em button tracking
+     on the call buttons — 0.08em across a 13-digit number is the
+     "excessive letter spacing" that makes a number hard to read back. */
+  .numeric-phone {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "kern" 1, "tnum" 1, "lnum" 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* Metadata: an L.P. number is a reference someone reads digit by
+     digit against a document, so it gets weight and normal tracking
+     rather than the tightened display setting. */
+  .numeric-meta {
+    @apply font-sans font-medium;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "kern" 1, "liga" 1, "tnum" 1, "lnum" 1;
+    letter-spacing: 0;
+  }
+
+  /* ------------------------------------------------------------
+     CHIPS — small factual stamps (approval, type, extent). A chip
+     states a fact; it is never decorative and never a link style.
+     ------------------------------------------------------------ */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-white
+           px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-brand-navy;
+    /* Chips are half figures ("5 ACRES", "69 PLOTS", "30 × 50 ft"),
+       so they align on the same tabular footing as everything else.
+       Harmless on the word-only ones. */
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+  .chip-gold { @apply border-brand-gold/45 bg-brand-gold-tint text-brand-navy; }
+  .chip-on-dark { @apply border-white/25 bg-white/10 text-white backdrop-blur-sm; }
+  .chip-muted { @apply border-brand-border bg-brand-canvas text-brand-muted; }
+
+  /* ------------------------------------------------------------
+     PREMIUM CARD — the project card and every editorial tile that
+     wants more presence than .card. Larger radius, real shadow,
+     a longer and calmer lift.
+     ------------------------------------------------------------ */
+  .card-premium {
+    @apply relative flex h-full flex-col overflow-hidden rounded-panel border border-brand-border
+           bg-white shadow-card transition-all duration-500 ease-premium
+           hover:-translate-y-1.5 hover:border-brand-navy/20 hover:shadow-card-hover
+           motion-reduce:transform-none;
+  }
+
+  /* Card sitting on a navy band. */
+  .card-on-dark {
+    @apply rounded-panel border border-white/10 bg-white/[0.05] transition-colors duration-300
+           hover:border-white/25 hover:bg-white/[0.08];
+  }
+
+  /* ------------------------------------------------------------
+     SPEC TILE — the atom of every fact strip: quick stats on a
+     project page, the extent/plots row on a card, the documents
+     table. One label style, one value style, everywhere.
+     ------------------------------------------------------------ */
+  .spec-tile {
+    @apply flex flex-col gap-1.5 rounded-card border border-brand-border bg-white p-4 sm:p-5;
+  }
+  .spec-label {
+    @apply flex items-center gap-1.5 font-sans text-[10.5px] font-semibold uppercase
+           tracking-[0.14em] text-brand-muted;
+  }
+  .spec-value {
+    @apply numeric-data break-words text-[17px] leading-[1.25] text-brand-navy sm:text-[19px];
+  }
+  /* Same tile inverted for navy bands. */
+  .spec-tile-dark {
+    @apply flex flex-col gap-1.5 rounded-card border border-white/10 bg-white/[0.05] p-4 sm:p-5;
+  }
+  .spec-label-dark {
+    @apply flex items-center gap-1.5 font-sans text-[10.5px] font-semibold uppercase
+           tracking-[0.14em] text-brand-gold;
+  }
+  .spec-value-dark {
+    @apply numeric-data break-words text-[17px] leading-[1.25] text-white sm:text-[19px];
+  }
+
+  /* ------------------------------------------------------------
+     IMAGE RATIOS — the only crops the site uses. A component picks
+     one of these rather than inventing a height, so two sections
+     can never crop the same photograph differently.
+       4:3   project cards, editorial pairs
+       3:2   wide feature imagery
+       16:9  video, master plan, before/after
+     ------------------------------------------------------------ */
+  .frame-4x3  { @apply aspect-[4/3]; }
+  .frame-3x2  { @apply aspect-[3/2]; }
+  .frame-16x9 { @apply aspect-video; }
+
+  /* ------------------------------------------------------------
+     HERO SCRIM — a deeper variant for project heroes, where a
+     headline, a location line, chips and two CTAs all sit on the
+     photograph and the copy block is much taller than the home
+     page's. Same colour and direction as .hero-scrim-bottom,
+     carried further up the frame.
+     ------------------------------------------------------------ */
+  .hero-scrim-deep {
+    background: linear-gradient(
+      to top,
+      rgba(8, 18, 53, 0.82) 0%,
+      rgba(8, 18, 53, 0.62) 32%,
+      rgba(8, 18, 53, 0.34) 60%,
+      rgba(8, 18, 53, 0.08) 85%,
+      rgba(8, 18, 53, 0) 100%
+    );
+  }
+
+  /* ------------------------------------------------------------
+     MOBILE ACTION BAR — the persistent CALL | WHATSAPP | SITE VISIT
+     row. Phones only; the desktop keeps the header CTA.
+     ------------------------------------------------------------ */
+  .action-bar {
+    @apply fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-brand-border
+           bg-white/95 backdrop-blur-sm sm:hidden;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-shadow: 0 -8px 24px -18px rgba(13, 27, 75, 0.45);
+  }
+  .action-bar-item {
+    @apply flex min-h-[58px] flex-col items-center justify-center gap-1 px-2 py-2
+           text-[10.5px] font-semibold uppercase tracking-[0.1em] text-brand-navy
+           transition-colors active:bg-brand-tint;
+  }
+
+  /* ------------------------------------------------------------
+     PLACEHOLDER FRAME — an asset the client has not supplied yet.
+     Deliberately unmistakable: dashed, labelled, never a stock
+     photograph standing in for a real one.
+     ------------------------------------------------------------ */
+  .placeholder-frame {
+    @apply flex w-full flex-col items-center justify-center gap-3 rounded-panel border-2
+           border-dashed border-brand-border bg-brand-tint/60 p-6 text-center;
+  }
+}
+
+@layer utilities {
+  /* Page bottom gutter so the mobile action bar never covers the
+     last row of the footer. Neutralised from `sm` up, where the bar
+     is not rendered at all. */
+  .pb-action-bar { @apply pb-[58px] sm:pb-0; }
+
+  /* ------------------------------------------------------------
+     ABOVE-THE-FOLD ENTRANCE.
+
+     .reveal waits for an IntersectionObserver before it un-hides
+     anything, which is right for the twentieth section down and
+     wrong for a hero: the hero is ALWAYS in view, so the observer
+     tells us nothing we did not know, and until its callback runs
+     the largest element on the page is sitting at opacity 0. That
+     puts the LCP element behind a JS round-trip for no benefit.
+
+     This is the same movement expressed as a CSS animation, which
+     the browser starts at first paint whether or not React has
+     hydrated. Same curve, same distance, same delay variable — it
+     simply cannot be blocked by script.
+     ------------------------------------------------------------ */
+  .reveal-immediate {
+    animation: reveal-rise 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
+  @keyframes reveal-rise {
+    from { opacity: 0; transform: translate3d(0, 18px, 0); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* Horizontal scroll rail — cards that swipe on a phone and lay
+     out as a grid from `sm`. Snap points keep a card edge-aligned
+     rather than stranded half off-screen. */
+  .snap-rail { @apply snap-x snap-mandatory overflow-x-auto overscroll-x-contain; }
+  .snap-item { @apply snap-start; }
+}
