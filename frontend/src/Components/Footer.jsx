@@ -23,6 +23,7 @@ const QUICK_LINKS = [
     { label: "Home", path: "/" },
     { label: "Projects", path: "/projects" },
     { label: "Locations", path: "/locations" },
+    { label: "Blogs", path: "/blogs" },
     { label: "Property Guide", path: "/property-guide" },
     { label: "Ind. Houses", path: "/projects/independent-houses" },
     { label: "Project Videos", path: "/projects/videos" },
@@ -253,11 +254,11 @@ const Footer = () => {
                         © {new Date().getFullYear()} {LEGAL_NAME} All Rights Reserved.
                     </p>
                     <div className="flex items-center gap-3 text-brand-on-dark text-xs sm:text-sm">
-                        <Link to="/contact" className="py-1 transition-colors hover:text-white">
+                        <Link to="/privacy-policy" className="py-1 transition-colors hover:text-white">
                             Privacy Policy
                         </Link>
                         <span className="h-4 w-px bg-white/20" />
-                        <Link to="/contact" className="py-1 transition-colors hover:text-white">
+                        <Link to="/terms" className="py-1 transition-colors hover:text-white">
                             Terms &amp; Conditions
                         </Link>
                     </div>

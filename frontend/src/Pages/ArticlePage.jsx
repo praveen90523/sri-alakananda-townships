@@ -67,7 +67,7 @@ const ArticlePage = () => {
             <main className="bg-brand-canvas min-h-screen pb-16">
                 {/* Article Header */}
                 <header className="bg-brand-navy text-white py-12 sm:py-16">
-                    <div className="container-custom max-w-4xl">
+                    <div className="container-narrow max-w-4xl">
                         <div className="mb-4">
                             <Breadcrumbs trail={breadcrumbs} dark />
                         </div>
@@ -108,7 +108,7 @@ const ArticlePage = () => {
 
                 {/* Article Hero Image (when available) */}
                 {article.heroImage && (
-                    <div className="container-custom max-w-4xl -mt-6 mb-8 relative z-10">
+                    <div className="container-narrow max-w-4xl -mt-6 mb-8 relative z-10">
                         <img
                             src={article.heroImage}
                             alt={article.title}
@@ -118,7 +118,7 @@ const ArticlePage = () => {
                 )}
 
                 {/* Main Article Content Container */}
-                <div className="container-custom max-w-4xl pt-8">
+                <div className="container-narrow max-w-4xl pt-8">
                     <article className="bg-white rounded-2xl p-6 sm:p-10 border border-gray-200 shadow-sm mb-12">
                         {/* Excerpt Lead */}
                         {article.excerpt && (

@@ -250,3 +250,45 @@ export const graph = (...nodes) => ({
     "@context": "https://schema.org",
     "@graph": nodes.filter(Boolean),
 });
+
+/* ---------- Blog post (BlogPosting) ----------
+   Unlike the rest of this file, a blog post's content comes from the
+   admin-managed `blogs` table at runtime, not from a verified static
+   data file — so this builder trusts whatever the admin actually
+   entered in the SEO/AEO/GEO studio (backend/server.js already
+   strips unsafe URLs and clamps enum fields before it is stored) and
+   emits nothing beyond it. No rating, price, review or award is ever
+   attached here, matching item #10/#25 of the CMS brief: structured
+   data must describe only what the page genuinely shows.
+   @param {{path,title,description,image,createdAt,updatedAt,author}} blog
+   @param {object} [seo] parsed seoData for the post, or null */
+export const blogPostingLd = (blog, seo) => {
+    const path = `/blog/${blog.permalink}`;
+    const author = seo?.author;
+    return {
+        "@type": "BlogPosting",
+        "@id": `${absoluteUrl(path)}#blogposting`,
+        headline: blog.title,
+        description: blog.metaDescription || undefined,
+        image: blog.image ? [absoluteImage(blog.image)] : undefined,
+        url: absoluteUrl(path),
+        datePublished: author?.publishedDate || blog.createdAt,
+        dateModified: author?.updatedDate || blog.updatedAt || blog.createdAt,
+        mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(path) },
+        /* A named author is a real, admin-entered Person; with none
+           entered, attribution falls back to the organisation itself
+           rather than inventing a person. */
+        author: author?.name
+            ? { "@type": "Person", name: author.name, ...(author.role ? { jobTitle: author.role } : {}) }
+            : { "@id": ORG_ID },
+        publisher: { "@id": ORG_ID },
+        ...(author?.reviewerName
+            ? { reviewedBy: { "@type": "Person", name: author.reviewerName, ...(author.reviewerRole ? { jobTitle: author.reviewerRole } : {}) } }
+            : {}),
+        ...(seo?.geo?.keyFacts?.length
+            ? { additionalProperty: seo.geo.keyFacts
+                .filter((f) => f.label && f.value)
+                .map((f) => ({ "@type": "PropertyValue", name: f.label, value: f.value })) }
+            : {}),
+    };
+};

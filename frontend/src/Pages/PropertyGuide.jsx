@@ -110,66 +110,67 @@ const PropertyGuide = () => {
                 jsonLd={fullGraphForPath("/property-guide")}
             />
 
-            <main>
+            <main className="w-full bg-brand-canvas">
                 <PageHero
+                    eyebrow="Independent Buyer Guidance"
                     title="Property Guide"
-                    subtitle="A practical guide to buying a residential plot — how to read a layout approval, what to check on a site visit, and the documents to review before you pay."
+                    description="A practical guide to buying a residential plot — how to read a layout approval, what to check on a site visit, and the documents to review before you pay."
                 />
 
-                <div className="bg-brand-canvas py-4 sm:py-6">
-                    <div className="container-custom">
+                <div className="border-b border-brand-border bg-brand-canvas py-3">
+                    <div className="container-narrow">
                         <Breadcrumbs trail={PROPERTY_GUIDE_SEO.breadcrumb} />
                     </div>
                 </div>
 
                 <section className="bg-white py-12 sm:py-16">
-                    <div className="container-custom">
-                        <div className="mx-auto max-w-3xl">
-                            <div className="eyebrow mb-3">Independent Buyer Guidance</div>
-                            <h2 className="section-title text-left text-brand-navy">
+                    <div className="container-narrow">
+                        <div className="mx-auto max-w-3xl text-center sm:text-left">
+                            <p className="eyebrow mb-3">Independent Buyer Guidance</p>
+                            <h2 className="section-title text-brand-navy">
                                 Five Steps to Buying with Confidence
                             </h2>
-                            <p className="text-sm sm:text-base text-brand-slate mt-4 leading-relaxed">
+                            <p className="section-lede mt-4">
                                 Plot buying is the largest purchase most visitors will make and the one they have least practice at. The five sections below outline how the process works — from choosing a layout to checking the registered sale deed.
                             </p>
                         </div>
 
-                        <div className="mx-auto max-w-4xl mt-12 space-y-12 sm:space-y-16">
+                        <div className="mx-auto max-w-4xl mt-10 space-y-8 sm:space-y-12">
                             {GUIDES.map((guide) => {
                                 const Icon = guide.icon;
                                 return (
                                     <Reveal key={guide.id}>
                                         <article
                                             id={guide.id}
-                                            className="rounded-2xl border border-brand-navy/10 bg-brand-canvas p-6 sm:p-8"
+                                            className="rounded-panel border border-brand-border bg-brand-canvas p-5 sm:p-8 shadow-soft"
                                         >
-                                            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                                                <div className="flex items-center gap-3">
-                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-white">
+                                            <div className="flex flex-col gap-3 sm:flex-row sm:items-center justify-between">
+                                                <div className="flex items-center gap-3.5">
+                                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-card bg-brand-navy text-white shadow-soft">
                                                         <Icon size={20} aria-hidden="true" />
                                                     </div>
                                                     <div>
-                                                        <div className="text-xs font-bold uppercase tracking-wider text-brand-gold">
+                                                        <div className="text-[11px] font-bold uppercase tracking-widest text-brand-gold">
                                                             Step {guide.step}
                                                         </div>
-                                                        <h3 className="font-heading text-xl font-bold text-brand-navy sm:text-2xl">
+                                                        <h3 className="font-serif text-xl font-bold text-brand-navy sm:text-2xl">
                                                             {guide.title}
                                                         </h3>
                                                     </div>
                                                 </div>
                                             </div>
 
-                                            <p className="mt-4 text-sm text-brand-slate sm:text-base">
+                                            <p className="mt-4 text-sm text-brand-muted sm:text-base leading-relaxed">
                                                 {guide.intro}
                                             </p>
 
-                                            <ul className="mt-6 space-y-3">
+                                            <ul className="mt-6 space-y-3 border-t border-brand-border pt-5">
                                                 {guide.points.map((point, idx) => (
                                                     <li
                                                         key={idx}
-                                                        className="flex items-start gap-3 text-xs sm:text-sm text-brand-navy"
+                                                        className="flex items-start gap-3 text-xs sm:text-sm text-brand-navy leading-relaxed"
                                                     >
-                                                        <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-gold" />
+                                                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-gold" />
                                                         <span>{point}</span>
                                                     </li>
                                                 ))}
@@ -183,8 +184,8 @@ const PropertyGuide = () => {
                 </section>
 
                 {PROPERTY_GUIDE_SEO?.faqs && (
-                    <section className="bg-brand-canvas py-12 sm:py-16">
-                        <div className="container-custom">
+                    <section className="bg-brand-canvas py-12 sm:py-16 border-t border-brand-border">
+                        <div className="container-narrow">
                             <Faq entries={PROPERTY_GUIDE_SEO.faqs} eyebrow="Common Questions" />
                         </div>
                     </section>

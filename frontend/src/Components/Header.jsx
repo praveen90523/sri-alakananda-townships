@@ -83,6 +83,7 @@ const NAV_LINKS = [
     { label: "Videos", to: "/projects/videos" },
     /* A real route as of 2026-09-08, not the /#about home anchor it
        pointed at before. The company page now has a page of its own. */
+    { label: "Blogs", to: "/blogs" },
     { label: "About", to: "/about" },
     { label: "Property Guide", to: "/property-guide" },
     { label: "Contact", to: "/contact" },

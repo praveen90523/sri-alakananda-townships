@@ -17,6 +17,12 @@ import LocationPage from './Pages/LocationPage';
 import PropertyGuide from './Pages/PropertyGuide';
 import ArticlePage from './Pages/ArticlePage';
 import Contact from './Pages/Contact';
+import PrivacyPolicy from './Pages/PrivacyPolicy';
+import Terms from './Pages/Terms';
+import Blogs from './Pages/Blogs';
+import BlogDetail from './Pages/Blogdetail';
+import AdminLogin from './Pages/AdminLogin';
+import AdminBlogs from './Pages/AdminBlogs';
 import NotFound from './Pages/NotFound';
 
 import {
@@ -46,7 +52,7 @@ const App = () => {
     /* pb-action-bar reserves the height of the fixed mobile action bar
        so the last row of the footer is never sitting underneath it. The
        utility is a no-op from `sm` up, where the bar is not rendered. */
-    <div className="pb-action-bar flex min-h-screen flex-col bg-brand-canvas">
+    <div className="pb-action-bar flex min-h-screen w-full max-w-full overflow-x-hidden flex-col bg-brand-canvas">
       <ScrollToTop />
       {/* Each page renders its own <main>, so this wrapper stays a div. */}
       <a
@@ -91,6 +97,17 @@ const App = () => {
           <Route path="/property-guide/:slug" element={<ArticlePage />} />
           <Route path="/resources" element={<Navigate to="/property-guide" replace />} />
           <Route path="/contact" element={<Contact />} />
+          {/* Legal routes */}
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/terms-and-conditions" element={<Navigate to="/terms" replace />} />
+          {/* Blog & Admin routes */}
+          <Route path="/blogs" element={<Blogs />} />
+          <Route path="/blog/:slug" element={<BlogDetail />} />
+          <Route path="/blog/*" element={<BlogDetail />} />
+          <Route path="/admin" element={<AdminLogin />} />
+          <Route path="/admin/login" element={<Navigate to="/admin" replace />} />
+          <Route path="/admin/blogs" element={<AdminBlogs />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
