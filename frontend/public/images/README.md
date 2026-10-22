@@ -93,7 +93,7 @@ and already visible on the page** — each one currently renders a dashed
 stands in for them, so a visitor is never shown a photograph of somewhere else.
 
 Drop the files in this folder with these filenames, then paste the paths into
-`frontend/src/data/media.js` under `media.projectAssets["sri-lakshmi-narasimha-nagar"]`.
+`frontend/src/data/media.ts` under `media.projectAssets["sri-lakshmi-narasimha-nagar"]`.
 That is the only file that changes.
 
 **Filenames matter.** These are served straight from the site root, so the file
@@ -112,7 +112,7 @@ and hyphenated, never `IMG_1234.jpg` or `photo1.webp`.
 
 ### Wiring them up
 
-In `frontend/src/data/media.js`:
+In `frontend/src/data/media.ts`:
 
 ```js
 projectAssets: {
@@ -197,7 +197,7 @@ social card in a single paste.
 | `sri-alakananda-township-layout-aerial.webp` | **Home hero**, full-bleed, ~880px tall | **≥2400×1200**, 2:1 or wider | A drone frame over one of the company's own layouts: plots, internal roads, open space, boundary. Headline and CTAs sit over the **left 45%**, so keep that side visually quiet. Do not darken it — the site applies its own scrim. |
 | `sri-alakananda-township-projects-aerial.webp` | **Projects hero**, full-bleed, ~420px tall | **≥2400×1000**, 2.4:1 | Can be the same layout from a different angle, or a second layout. Copy is centred here, so keep the middle uncluttered. |
 
-Wire them in `src/data/media.js` at `media.home.hero.src` and
+Wire them in `src/data/media.ts` at `media.home.hero.src` and
 `media.projects.hero.src`. Write the `alt` to describe what the photograph
 actually shows — the alt text on both of the removed images described something
 other than the picture, which is how the mismatch went unnoticed for so long.

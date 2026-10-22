@@ -6,10 +6,10 @@ Allow: /
 
 # Nothing is disallowed on purpose.
 #
-# In particular /assets/ is NOT blocked. This is a JavaScript-rendered
-# site, so Google has to fetch the CSS and JS bundles to see any of the
-# content at all. Blocking them — a common "tidy up robots.txt" mistake —
-# would leave the crawler looking at an empty <div id="root">.
+# In particular /_next/ is NOT blocked. Pages are rendered on the server,
+# but Google still fetches the CSS and JS bundles to render each page as
+# a visitor sees it. Blocking them — a common "tidy up robots.txt"
+# mistake — leaves the crawler judging an unstyled, half-working page.
 #
 # AI and answer-engine crawlers (GPTBot, ClaudeBot, PerplexityBot,
 # Google-Extended and the rest) are covered by the wildcard above and are

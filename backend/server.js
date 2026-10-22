@@ -19,14 +19,20 @@ const app = express();
 // ================= CORS =================
 const allowedOrigins = [
   "http://localhost:5173",
-];
+  "http://127.0.0.1:5173",
+  "http://localhost:3000",
+  "https://www.srialakanandatownship.in",
+  "https://srialakanandatownship.in",
+  process.env.FRONTEND_URL,
+].filter(Boolean);
 
 app.use(
   cors({
     origin: function (origin, callback) {
       if (!origin) return callback(null, true);
       if (allowedOrigins.includes(origin)) return callback(null, true);
-      return callback(new Error("Not allowed by CORS"));
+      if (process.env.NODE_ENV !== "production") return callback(null, true);
+      return callback(null, false);
     },
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
@@ -309,7 +315,11 @@ app.use((req, res, next) => {
 
 // ================= ROOT =================
 app.get("/", (req, res) => {
-  res.send("🚀 Alliance college of hotel management Backend is Working!");
+  res.json({
+    status: "ok",
+    service: "Sri Alakananda Townships Backend API",
+    port: PORT,
+  });
 });
 
 // ================= LOGIN =================
@@ -668,120 +678,21 @@ app.get("/sitemap.xml", (req, res) => {
       try {
 
         const links = [
-
           // Static Pages
-          {
-            url: "/",
-            changefreq: "daily",
-            priority: 1.0,
-          },
-          {
-            url: "/aboutus",
-            changefreq: "monthly",
-            priority: 0.8,
-          },
-          {
-            url: "/contact",
-            changefreq: "monthly",
-            priority: 0.8,
-          },
-          {
-            url: "/courses",
-            changefreq: "weekly",
-            priority: 0.9,
-          },
-          {
-            url: "/applynow",
-            changefreq: "weekly",
-            priority: 0.9,
-          },
-          {
-            url: "/placements",
-            changefreq: "weekly",
-            priority: 0.8,
-          },
-          {
-            url: "/campus",
-            changefreq: "monthly",
-            priority: 0.8,
-          },
-          {
-            url: "/gallery",
-            changefreq: "weekly",
-            priority: 0.7,
-          },
-          {
-            url: "/blogs",
-            changefreq: "daily",
-            priority: 0.9,
-          },
-
-          // Courses
-          {
-            url: "/courses/mba",
-            changefreq: "monthly",
-            priority: 0.8,
-          },
-          {
-            url: "/courses/bba",
-            changefreq: "monthly",
-            priority: 0.8,
-          },
-          {
-            url: "/courses/bhm",
-            changefreq: "monthly",
-            priority: 0.8,
-          },
-          {
-            url: "/courses/diploma-hm",
-            changefreq: "monthly",
-            priority: 0.7,
-          },
-          {
-            url: "/courses/intermediate-hm",
-            changefreq: "monthly",
-            priority: 0.7,
-          },
-          {
-            url: "/courses/pgdhm",
-            changefreq: "monthly",
-            priority: 0.7,
-          },
-          {
-            url: "/courses/bca",
-            changefreq: "monthly",
-            priority: 0.8,
-          },
-          {
-            url: "/courses/bcom",
-            changefreq: "monthly",
-            priority: 0.8,
-          },
-          {
-            url: "/courses/travel-tourism",
-            changefreq: "monthly",
-            priority: 0.7,
-          },
-
-          // Policies
-          {
-            url: "/privacy-policy",
-            changefreq: "yearly",
-            priority: 0.5,
-          },
-          {
-            url: "/terms",
-            changefreq: "yearly",
-            priority: 0.5,
-          },
-
+          { url: "/", changefreq: "daily", priority: 1.0 },
+          { url: "/about", changefreq: "monthly", priority: 0.8 },
+          { url: "/projects", changefreq: "weekly", priority: 0.9 },
+          { url: "/locations", changefreq: "weekly", priority: 0.9 },
+          { url: "/property-guide", changefreq: "weekly", priority: 0.8 },
+          { url: "/contact", changefreq: "monthly", priority: 0.8 },
+          { url: "/blogs", changefreq: "daily", priority: 0.9 },
+          { url: "/privacy-policy", changefreq: "yearly", priority: 0.5 },
+          { url: "/terms", changefreq: "yearly", priority: 0.5 },
         ];
 
         // ================= DYNAMIC BLOGS =================
         // A post whose admin explicitly set "noindex" in the Robots
-        // Meta field is left out of the sitemap — submitting a URL for
-        // indexing while also telling crawlers not to index it is a
-        // contradiction search engines flag as an error.
+        // Meta field is left out of the sitemap.
         results.forEach((blog) => {
           const seo = parseSeoData(blog.seoData);
           const robots = seo?.seo?.robots || "index, follow";
@@ -796,7 +707,7 @@ app.get("/sitemap.xml", (req, res) => {
 
         });
         const stream = new SitemapStream({
-          hostname: "https://alliancemgt.org",
+          hostname: SITE_URL,
         });
 
         res.header("Content-Type", "application/xml");
@@ -837,7 +748,7 @@ app.get("/post.xml", (req, res) => {
         xml += `
   <post>
     <title><![CDATA[${blog.title}]]></title>
-    <url>https://alliancemgt.org/blog/${blog.permalink}</url>
+    <url>${SITE_URL}/blog/${blog.permalink}</url>
     <slug>${blog.permalink}</slug>
     <publishedDate>${new Date(blog.createdAt).toISOString()}</publishedDate>
     <updatedDate>${new Date(blog.updatedAt).toISOString()}</updatedDate>
@@ -901,7 +812,7 @@ app.get("/tags.xml", (req, res) => {
         xml += `
   <tag>
     <name><![CDATA[${tag}]]></name>
-    <url>https://alliancemgt.org/tag/${slug}</url>
+    <url>${SITE_URL}/tag/${slug}</url>
   </tag>`;
 
       });

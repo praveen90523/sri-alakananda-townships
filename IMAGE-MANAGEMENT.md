@@ -3,7 +3,7 @@
 Every image on the site is declared in **one file**:
 
 ```
-frontend/src/data/media.js
+frontend/src/data/media.ts
 ```
 
 Nothing outside that file holds an image URL. To change any picture on the
@@ -13,7 +13,7 @@ site you edit one line there — you never need to open a page or a component.
 
 ## The workflow
 
-1. Open `frontend/src/data/media.js`
+1. Open `frontend/src/data/media.ts`
 2. Scroll to **section 3, "THE EDITING SURFACE"** — the `media` object
 3. Find the page you want, then the image (`hero`, `gallery`, …)
 4. Replace the URL
@@ -149,7 +149,7 @@ The keys must match `frontend/src/data/resalePlots.js`.
 
 ### A project card / detail hero
 
-Keyed by project slug, from `frontend/src/data/projects.js`:
+Keyed by project slug, from `frontend/src/data/projects.ts`:
 
 ```js
 projectPhotos: {
@@ -175,9 +175,20 @@ the site root:
 src: "/images/my-new-hero.webp"
 ```
 
-Files in `public/` are copied to the build as-is — no import, no config.
+Files in `public/` are served as-is — no import, no config.
 `frontend/public/images/README.md` lists the filenames and dimensions each
 slot expects.
+
+### A new image host needs one more line
+
+Project photographs, heroes and district cards are rendered through
+`next/image`, which resizes and re-encodes them on the way to the browser.
+It only does that for hosts it has been told about, in
+`images.remotePatterns` in `frontend/next.config.ts`. The hosts listed
+there today are `res.cloudinary.com`, `images.unsplash.com` and
+`img.youtube.com`. **If you paste a URL from any other host, add that host
+there too**, or the image will not render. Local files under
+`/public/images` need no entry.
 
 ---
 
@@ -203,7 +214,7 @@ returning 403 and rendering as broken frames.
 cd frontend
 npm run lint
 npm run build
-npm run preview:static      # serves dist/ the way a real host does
+npm start                   # serves the production build on :5173
 ```
 
 `npm run seo:check` also verifies that every page still has its sharing

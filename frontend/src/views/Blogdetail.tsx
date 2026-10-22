@@ -1,0 +1,566 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import {
+    ArrowLeft, Calendar, Tag, Share2, Copy, Check, ArrowRight, Hash, X, UserCheck, BadgeCheck, ExternalLink,
+} from "lucide-react";
+import BASE_URL from "../lib/api";
+import Breadcrumbs from "../components/Breadcrumbs";
+import Faq from "../components/Faq";
+import { DEFAULT_OG_IMAGE } from "../data/site";
+import { formatBlogDate as formatDate } from "../lib/format";
+import type { Blog } from "../types/blog";
+
+const FALLBACK = DEFAULT_OG_IMAGE;
+
+const cleanSlug = (raw: string | null | undefined) =>
+    raw ? raw.replace(/^\/+/, "").replace(/^blog\//, "") : raw;
+
+/* ============================================================
+   BLOG POST — the interactive half of /blog/[...slug].
+
+   The route (src/app/blog/[...slug]/page.tsx) fetches the post and
+   its related posts on the server, sanitises the body HTML, builds
+   the metadata and the JSON-LD graph, and answers a real 404 for a
+   permalink that does not exist. This component receives the
+   result and keeps what needs the browser: copying the link, the
+   keyword search, and the hero image's fallback when it fails to
+   load.
+
+   `html` is the post body AFTER sanitising — never pass
+   blog.description straight through.
+   ============================================================ */
+
+interface BlogDetailProps {
+    blog: Blog;
+    html: string;
+    relatedBlogs: Blog[];
+}
+
+export default function BlogDetail({ blog, html, relatedBlogs }: BlogDetailProps) {
+    const router = useRouter();
+
+    const [copied, setCopied] = useState(false);
+    const [imgError, setImgError] = useState(false);
+    const [activeKeyword, setActiveKeyword] = useState<string | null>(null);
+    const [kwLoading, setKwLoading] = useState<string | null>(null);
+
+    const seo = blog.seo || null;
+
+    const copyLink = () => {
+        navigator.clipboard.writeText(window.location.href);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+    };
+
+    const goRelated = (b: Blog) => {
+        router.push(`/blog/${cleanSlug(b.permalink)}`);
+        window.scrollTo(0, 0);
+    };
+
+    /* ── Keyword click:
+         1. Show keyword as active tag below the date row
+         2. Navigate to matching blog by title/keywords      ── */
+    const handleKeywordClick = async (keyword: string) => {
+        // Set active tag immediately — stays visible on new page load
+        setActiveKeyword(keyword);
+        setKwLoading(keyword);
+
+        try {
+            const res = await fetch(`${BASE_URL}/api/blogs`);
+            const allBlogs: unknown = await res.json();
+
+            if (Array.isArray(allBlogs)) {
+                const published = (allBlogs as Blog[]).filter((b) => b.status === "published");
+
+                // 1️⃣ Exact title match
+                let matched = published.find(
+                    (b) => b.title?.trim().toLowerCase() === keyword.toLowerCase()
+                );
+
+                // 2️⃣ Title contains keyword
+                if (!matched) {
+                    matched = published.find((b) =>
+                        b.title?.toLowerCase().includes(keyword.toLowerCase())
+                    );
+                }
+
+                // 3️⃣ Keyword present in that blog's keywords field
+                if (!matched) {
+                    matched = published.find(
+                        (b) =>
+                            b.keywords &&
+                            b.keywords
+                                .split(",")
+                                .map((k) => k.trim().toLowerCase())
+                                .includes(keyword.toLowerCase())
+                    );
+                }
+
+                if (matched && cleanSlug(matched.permalink)) {
+                    router.push(`/blog/${cleanSlug(matched.permalink)}`);
+                    window.scrollTo(0, 0);
+                }
+                // If no match — tag still shows, user can dismiss with ×
+            }
+        } catch (err) {
+            console.error("Keyword click error:", err);
+        } finally {
+            setKwLoading(null);
+        }
+    };
+
+    const heroSrc = !imgError && blog.image ? blog.image : FALLBACK;
+    const heroAlt = seo?.image?.alt || blog.title;
+    const faqs = (seo?.aeo?.faqs || []).filter((f) => f.q?.trim() && f.a?.trim());
+    const author = seo?.author;
+    const internalLinks = seo?.links?.internal || [];
+    const externalLinks = seo?.links?.external || [];
+
+    return (
+        <>
+            <main className="w-full overflow-x-hidden bg-white">
+
+            {/* ══════════════════════════════════════════════
+                HERO IMAGE
+            ══════════════════════════════════════════════ */}
+            <section className="w-full bg-stone-100 overflow-hidden">
+                <div className="relative w-full aspect-[4/3] sm:aspect-[16/9] md:aspect-[2/1] lg:aspect-[21/9]">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- admin-uploaded post images can come from any host */}
+                    <img
+                        src={heroSrc}
+                        alt={heroAlt}
+                        title={seo?.image?.title || undefined}
+                        onError={() => setImgError(true)}
+                        loading="eager"
+                        decoding="async"
+                        className="absolute inset-0 w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-stone-900/30 to-transparent pointer-events-none" />
+
+                    {/* Category badge overlaid bottom-left */}
+                    {blog.category && (
+                        <div className="absolute bottom-4 left-4 z-10">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0D1B4B] text-white text-xs font-semibold rounded-full shadow-lg backdrop-blur-sm">
+                                <Tag className="w-3.5 h-3.5" strokeWidth={2} />
+                                {blog.category}
+                            </span>
+                        </div>
+                    )}
+                </div>
+            </section>
+            {seo?.image?.caption && (
+                <p className="container-x text-center text-xs text-slate-400 italic pt-2">{seo.image.caption}</p>
+            )}
+
+            <div className="border-b border-brand-border bg-white">
+                <div className="container-x py-3.5">
+                    <Breadcrumbs
+                        trail={[
+                            { name: "Home", path: "/" },
+                            { name: "Blogs", path: "/blogs" },
+                            { name: blog.title },
+                        ]}
+                    />
+                </div>
+            </div>
+
+            {/* ══════════════════════════════════════════════
+                ARTICLE BODY
+            ══════════════════════════════════════════════ */}
+            <article className="py-8 sm:py-12 md:py-16 bg-white">
+                <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                    {/* ── Date + Share row ── */}
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4 pb-5 border-b-2 border-slate-100">
+                        <div className="flex items-center gap-2 text-sm text-slate-500 font-medium">
+                            <Calendar className="w-4 h-4 text-[#0D1B4B] flex-shrink-0" strokeWidth={2} />
+                            <time dateTime={String(blog.createdAt)}>
+                                {formatDate(blog.createdAt)}
+                            </time>
+                        </div>
+                        <button
+                            onClick={copyLink}
+                            title="Copy link"
+                            className="flex items-center gap-2 px-4 py-2 bg-[#0D1B4B] hover:bg-[#5a3f25] text-white text-xs sm:text-sm font-semibold rounded-lg transition-colors w-fit"
+                        >
+                            {copied ? (
+                                <>
+                                    <Check className="w-4 h-4 text-green-300" strokeWidth={2.5} />
+                                    <span>Copied!</span>
+                                </>
+                            ) : (
+                                <>
+                                    <Copy className="w-4 h-4" strokeWidth={2} />
+                                    <span>Share</span>
+                                </>
+                            )}
+                        </button>
+                    </div>
+
+                    {/* ── Active keyword tag — shown directly below date row ──
+                         Appears when user clicks a keyword pill below              */}
+                    {activeKeyword && (
+                        <div className="flex items-center gap-2.5 mb-6">
+                            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest flex-shrink-0">
+                                Keyword
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1.5 bg-[#0D1B4B] text-white text-xs font-bold rounded-full shadow-sm">
+                                <Hash className="w-3 h-3 opacity-60 flex-shrink-0" strokeWidth={2.5} />
+                                <span className="leading-none">{activeKeyword}</span>
+                                <button
+                                    onClick={() => setActiveKeyword(null)}
+                                    className="ml-0.5 flex items-center justify-center w-4 h-4 rounded-full bg-white/20 hover:bg-white/40 transition-colors flex-shrink-0"
+                                    aria-label="Clear keyword"
+                                >
+                                    <X className="w-2.5 h-2.5" strokeWidth={3} />
+                                </button>
+                            </span>
+                        </div>
+                    )}
+
+                    {/* ── Title ── */}
+                    <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4 sm:mb-5 leading-tight tracking-tight">
+                        {blog.title}
+                    </h1>
+
+                    {/* ── Meta description ── */}
+                    {blog.metaDescription && (
+                        <p className="text-base sm:text-lg text-slate-600 leading-relaxed italic pl-4 sm:pl-5 py-3 sm:py-4 mb-8 sm:mb-10 bg-amber-50 border-l-4 border-[#0D1B4B] rounded-r-xl">
+                            &quot;{blog.metaDescription}&quot;
+                        </p>
+                    )}
+
+                    {/* ── Blog body ── */}
+                    <div
+                        className="
+              text-[17px] leading-[1.85] text-slate-800
+              sm:text-[18px] sm:leading-[1.9]
+              break-words [&_*]:box-border
+              [&_p]:my-5 [&_p]:leading-[1.85] [&_p]:text-slate-700 [&_p]:text-[17px]
+              sm:[&_p]:text-[18px]
+              [&_h1]:text-3xl [&_h1]:sm:text-4xl [&_h1]:font-extrabold [&_h1]:text-slate-900
+              [&_h1]:tracking-tight [&_h1]:leading-tight [&_h1]:mt-10 [&_h1]:mb-4
+              [&_h2]:text-2xl [&_h2]:sm:text-3xl [&_h2]:font-bold [&_h2]:text-slate-900
+              [&_h2]:tracking-tight [&_h2]:leading-snug [&_h2]:mt-10 [&_h2]:mb-4
+              [&_h2]:pb-2 [&_h2]:border-b [&_h2]:border-slate-100
+              [&_h3]:text-xl [&_h3]:sm:text-2xl [&_h3]:font-bold [&_h3]:text-slate-800
+              [&_h3]:leading-snug [&_h3]:mt-8 [&_h3]:mb-3
+              [&_h4]:text-lg [&_h4]:sm:text-xl [&_h4]:font-semibold [&_h4]:text-slate-800
+              [&_h4]:leading-snug [&_h4]:mt-6 [&_h4]:mb-2
+              [&_strong]:font-bold [&_strong]:text-slate-900
+              [&_b]:font-bold [&_b]:text-slate-900
+              [&_em]:italic [&_em]:text-slate-600
+              [&_i]:italic [&_i]:text-slate-600
+              [&_u]:underline [&_u]:underline-offset-[3px] [&_u]:decoration-slate-400
+              [&_s]:line-through [&_s]:text-slate-400
+              [&_del]:line-through [&_del]:text-slate-400
+              [&_strike]:line-through [&_strike]:text-slate-400
+              [&_mark]:bg-amber-100 [&_mark]:text-slate-900 [&_mark]:px-1 [&_mark]:rounded-sm
+              [&_a]:text-[#0D1B4B] [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-2
+              [&_a]:decoration-[#0D1B4B]/40 [&_a]:transition-colors
+              [&_a:hover]:text-[#9b6a3d] [&_a:hover]:decoration-[#9b6a3d]/60
+              [&_blockquote]:my-8 [&_blockquote]:pl-5 [&_blockquote]:pr-4 [&_blockquote]:py-4
+              [&_blockquote]:border-l-4 [&_blockquote]:border-[#0D1B4B]
+              [&_blockquote]:bg-amber-50 [&_blockquote]:rounded-r-xl
+              [&_blockquote]:text-slate-600 [&_blockquote]:italic [&_blockquote]:text-[17px]
+              [&_blockquote]:leading-relaxed [&_blockquote_p]:my-0 [&_blockquote_p]:text-slate-600
+              [&_code]:font-mono [&_code]:text-[14px] [&_code]:text-[#0D1B4B]
+              [&_code]:bg-slate-100 [&_code]:px-1.5 [&_code]:py-0.5
+              [&_code]:rounded [&_code]:border [&_code]:border-slate-200
+              [&_pre]:my-6 [&_pre]:bg-slate-900 [&_pre]:text-slate-100
+              [&_pre]:rounded-xl [&_pre]:p-5 [&_pre]:overflow-x-auto
+              [&_pre]:text-[13px] [&_pre]:sm:text-[14px] [&_pre]:leading-relaxed [&_pre]:font-mono
+              [&_pre_code]:bg-transparent [&_pre_code]:border-none [&_pre_code]:text-slate-100
+              [&_pre_code]:p-0 [&_pre_code]:text-[13px] [&_pre_code]:sm:text-[14px]
+              [&_ul]:my-5 [&_ul]:pl-6 [&_ul]:list-disc
+              [&_ol]:my-5 [&_ol]:pl-6 [&_ol]:list-decimal
+              [&_li]:my-2 [&_li]:leading-[1.75] [&_li]:text-slate-700 [&_li]:text-[17px]
+              sm:[&_li]:text-[18px]
+              [&_ul_li]:marker:text-[#0D1B4B]
+              [&_ol_li]:marker:text-[#0D1B4B] [&_ol_li]:marker:font-bold
+              [&_li_ul]:mt-2 [&_li_ul]:mb-1 [&_li_ol]:mt-2 [&_li_ol]:mb-1
+              [&_hr]:my-10 [&_hr]:border-0 [&_hr]:border-t-2 [&_hr]:border-slate-100
+              [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:shadow-md
+              [&_img]:my-6 [&_img]:block [&_img]:mx-auto
+              [&_table]:block [&_table]:w-full [&_table]:max-w-full [&_table]:overflow-x-auto [&_table]:my-6 [&_table]:border-collapse
+              [&_table]:text-sm [&_table]:sm:text-base
+              [&_th]:bg-slate-50 [&_th]:font-bold [&_th]:text-slate-900
+              [&_th]:px-4 [&_th]:py-3 [&_th]:text-left [&_th]:border [&_th]:border-slate-200
+              [&_td]:px-4 [&_td]:py-3 [&_td]:text-slate-700 [&_td]:border [&_td]:border-slate-200
+              [&_tr:nth-child(even)_td]:bg-slate-50
+            "
+                        dangerouslySetInnerHTML={{
+                            __html: html,
+                        }}
+                    />
+
+                    {/* ══════════════════════════════════════════════
+                        KEYWORDS SECTION
+                        — always horizontal single-row scroll, no wrap
+                    ══════════════════════════════════════════════ */}
+                    {blog.keywords && (
+                        <div className="mt-10 mb-8">
+                            {/* Header */}
+                            <div className="flex items-center gap-2.5 mb-4">
+                                <div className="flex items-center justify-center w-7 h-7 rounded-md bg-[#0D1B4B] flex-shrink-0">
+                                    <Hash size={14} className="text-white" strokeWidth={2.5} />
+                                </div>
+                                <span className="text-xs font-bold text-slate-500 tracking-widest uppercase">
+                                    Keywords
+                                </span>
+                                <div className="flex-1 h-px bg-slate-100" />
+                            </div>
+
+                            <div className="flex flex-wrap gap-1.5">
+                                {blog.keywords
+                                    .split(",")
+                                    .map((kw) => kw.trim())
+                                    .filter(Boolean)
+                                    .map((kw, index) => {
+                                        const isActive = activeKeyword === kw;
+                                        const isLoading = kwLoading === kw;
+                                        return (
+                                            <button
+                                                key={index}
+                                                onClick={() => handleKeywordClick(kw)}
+                                                disabled={!!kwLoading}
+                                                className={`
+                                                    inline-flex items-center gap-1
+                                                    px-2.5 py-1
+                                                    text-[11px] font-medium rounded-md
+                                                    border transition-all duration-200
+                                                    active:scale-95 select-none cursor-pointer
+                                                    ${isLoading
+                                                        ? "bg-[#0D1B4B] text-white border-[#0D1B4B] cursor-wait opacity-80"
+                                                        : isActive
+                                                            ? "bg-[#0D1B4B] text-white border-[#0D1B4B]"
+                                                            : "bg-slate-50 text-slate-500 border-slate-200 hover:border-[#0D1B4B] hover:text-[#0D1B4B] hover:bg-amber-50"
+                                                    }
+                                                `}
+                                            >
+                                                {isLoading ? (
+                                                    <svg className="w-2.5 h-2.5 animate-spin flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <circle cx="12" cy="12" r="10" strokeWidth="2" opacity="0.25" />
+                                                        <path d="M12 2a10 10 0 0 1 10 10" strokeWidth="2" />
+                                                    </svg>
+                                                ) : (
+                                                    <span className={`leading-none ${isActive ? "text-white/50" : "text-slate-400"}`}>#</span>
+                                                )}
+                                                <span className="leading-none">{kw}</span>
+                                            </button>
+                                        );
+                                    })}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* ══════════════════════════════════════════════
+                        AUTHOR & TRUST (E-E-A-T)
+                    ══════════════════════════════════════════════ */}
+                    {(author?.name || author?.reviewerName) && (
+                        <div className="mt-10 mb-8 rounded-2xl border border-slate-200 bg-stone-50 p-5 sm:p-6">
+                            <div className="flex flex-wrap items-start gap-4">
+                                {author?.image && (
+                                    // eslint-disable-next-line @next/next/no-img-element -- admin-entered author photo from any host
+                                    <img src={author.image} alt={author.name || "Author"} className="w-12 h-12 rounded-full object-cover border border-slate-200" />
+                                )}
+                                <div className="flex-1 min-w-[200px] space-y-1">
+                                    {author?.name && (
+                                        <p className="text-sm text-slate-700">
+                                            <UserCheck className="inline w-4 h-4 text-[#0D1B4B] mr-1.5 -mt-0.5" />
+                                            Written by <strong className="text-slate-900">{author.name}</strong>
+                                            {author.role && <span className="text-slate-500"> · {author.role}</span>}
+                                        </p>
+                                    )}
+                                    {author?.bio && <p className="text-xs text-slate-500 leading-relaxed">{author.bio}</p>}
+                                    {author?.reviewerName && (
+                                        <p className="text-xs text-slate-500">
+                                            <BadgeCheck className="inline w-3.5 h-3.5 text-[#0D1B4B] mr-1 -mt-0.5" />
+                                            Reviewed by <strong className="text-slate-700">{author.reviewerName}</strong>
+                                            {author.reviewerRole && ` · ${author.reviewerRole}`}
+                                        </p>
+                                    )}
+                                    {(author?.updatedDate || author?.reviewDate) && (
+                                        <p className="text-[11px] text-slate-400">
+                                            Last updated {formatDate(author.updatedDate || author.reviewDate)}
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* ══════════════════════════════════════════════
+                        REFERENCES (internal + external links)
+                    ══════════════════════════════════════════════ */}
+                    {(internalLinks.length > 0 || externalLinks.length > 0) && (
+                        <div className="mb-8 rounded-2xl border border-slate-200 p-5 sm:p-6">
+                            <h3 className="text-sm font-bold text-slate-900 mb-3">Related Reading &amp; References</h3>
+                            <div className="grid sm:grid-cols-2 gap-x-6 gap-y-3">
+                                {internalLinks.length > 0 && (
+                                    <div>
+                                        <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">On This Site</p>
+                                        <ul className="space-y-1.5">
+                                            {internalLinks.map((l) => (
+                                                <li key={l.id || l.url}>
+                                                    <a href={l.url} className="text-sm text-[#0D1B4B] font-medium hover:underline">{l.anchor || l.url}</a>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+                                {externalLinks.length > 0 && (
+                                    <div>
+                                        <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">External Sources</p>
+                                        <ul className="space-y-1.5">
+                                            {externalLinks.map((l) => (
+                                                <li key={l.id || l.url}>
+                                                    <a href={l.url} target="_blank" rel={`noopener noreferrer ${l.rel && l.rel !== "follow" ? l.rel : ""}`.trim()}
+                                                        className="text-sm text-[#0D1B4B] font-medium hover:underline inline-flex items-center gap-1">
+                                                        {l.anchor || l.source || l.url} <ExternalLink className="w-3 h-3" />
+                                                    </a>
+                                                    {l.description && <p className="text-xs text-slate-400">{l.description}</p>}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* ══════════════════════════════════════════════
+                        FAQ (also emitted as FAQPage schema — see jsonLd above)
+                    ══════════════════════════════════════════════ */}
+                    {faqs.length > 0 && (
+                        <div className="mb-10">
+                            <Faq entries={faqs.map((f) => ({ q: f.q, a: f.a }))} headingId="blog-faq-heading" />
+                        </div>
+                    )}
+
+                    <div className="my-10 sm:my-12 border-t-2 border-slate-100" />
+
+                    {/* ── CTA share card ── */}
+                    <div className="rounded-2xl p-6 sm:p-8 text-center mb-2 bg-stone-50 border border-stone-200">
+                        <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">
+                            ✨ Found This Helpful?
+                        </h3>
+                        <p className="text-sm sm:text-base text-slate-500 mb-5 max-w-md mx-auto">
+                            Share this article with friends and colleagues who might find it useful.
+                        </p>
+                        <button
+                            onClick={copyLink}
+                            className="inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 bg-[#0D1B4B] hover:bg-[#5a3f25] text-white font-semibold text-sm sm:text-base rounded-lg transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
+                        >
+                            <Share2 className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2} />
+                            {copied ? "Copied to Clipboard!" : "Copy Article Link"}
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            {/* ══════════════════════════════════════════════
+                RELATED ARTICLES
+            ══════════════════════════════════════════════ */}
+            {relatedBlogs.length > 0 && (
+                <section className="py-10 sm:py-14 md:py-16 bg-stone-50 border-t border-stone-100">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="text-center mb-10 sm:mb-12">
+                            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-2 tracking-tight">
+                                📚 Related Articles
+                            </h2>
+                            <p className="text-sm sm:text-base text-slate-500 max-w-xl mx-auto">
+                                More from the{" "}
+                                <span className="font-bold text-[#0D1B4B]">{blog.category}</span>{" "}
+                                category
+                            </p>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+                            {relatedBlogs.map((rb) => (
+                                <article
+                                    key={rb.id}
+                                    onClick={() => goRelated(rb)}
+                                    className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1.5 cursor-pointer border border-slate-100 hover:border-stone-200"
+                                >
+                                    <div className="relative w-full overflow-hidden aspect-[4/3]">
+                                        {/* eslint-disable-next-line @next/next/no-img-element -- admin-uploaded post images can come from any host */}
+                                        <img
+                                            src={rb.image || FALLBACK}
+                                            alt={rb.title || "Related blog"}
+                                            loading="lazy"
+                                            decoding="async"
+                                            onError={(e) => { e.currentTarget.src = FALLBACK; }}
+                                            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                        {rb.category && (
+                                            <div className="absolute top-3 left-3 z-10">
+                                                <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D1B4B] text-white text-[10px] sm:text-xs font-semibold rounded-full shadow">
+                                                    <Tag className="w-3 h-3" strokeWidth={2} />
+                                                    {rb.category}
+                                                </span>
+                                            </div>
+                                        )}
+                                    </div>
+                                    <div className="flex flex-col flex-1 p-4 sm:p-5">
+                                        {rb.createdAt && (
+                                            <div className="flex items-center gap-1.5 text-[11px] text-slate-400 mb-2">
+                                                <Calendar className="w-3.5 h-3.5 text-[#0D1B4B]" strokeWidth={2} />
+                                                <time>{formatDate(rb.createdAt)}</time>
+                                            </div>
+                                        )}
+                                        <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#0D1B4B] mb-2 line-clamp-2 transition-colors duration-300 leading-snug">
+                                            {rb.title}
+                                        </h3>
+                                        <p className="text-[11px] sm:text-xs text-slate-400 line-clamp-2 leading-relaxed mb-3 flex-1">
+                                            {rb.metaDescription ||
+                                                rb.description?.replace(/<[^>]+>/g, "").substring(0, 100)}
+                                        </p>
+                                        <div className="flex items-center gap-1.5 text-[#0D1B4B] font-semibold text-xs sm:text-sm group-hover:gap-2.5 transition-all duration-300">
+                                            <span>Read More</span>
+                                            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-300" strokeWidth={2.5} />
+                                        </div>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
+
+            {/* ══════════════════════════════════════════════
+                CTA FOOTER
+            ══════════════════════════════════════════════ */}
+            <section className="py-10 sm:py-14 md:py-16 bg-white border-t border-slate-100">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4 tracking-tight">
+                        Find Your Ideal Plot Today
+                    </h2>
+                    <p className="text-sm sm:text-base md:text-lg text-slate-500 mb-8 max-w-2xl mx-auto leading-relaxed">
+                        “Build your future with Sri Alakananda Townships Pvt. Ltd. Contact us today to explore approved layouts, plot availability, and site visit schedules.”
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+                        <button
+                            onClick={() => router.push("/blogs")}
+                            className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm sm:text-base rounded-lg transition-colors border border-slate-200"
+                        >
+                            <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2} />
+                            Back to Blogs
+                        </button>
+                        <button
+                            onClick={() => router.push("/contact")}
+                            className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 bg-[#0D1B4B] hover:bg-[#5a3f25] text-white font-semibold text-sm sm:text-base rounded-lg transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 group"
+                        >
+                            Get in Touch
+                            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform duration-300" strokeWidth={2} />
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            </main>
+        </>
+    );
+}

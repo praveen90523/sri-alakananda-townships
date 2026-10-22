@@ -1,0 +1,264 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
+import NavLink from "./NavLink";
+import { usePathname } from "next/navigation";
+import { ArrowRight, ChevronDown, MapPin } from "lucide-react";
+import { IND_HOUSES_MENU_GROUPS, IND_HOUSES_PATH } from "../data/projects";
+
+/* ============================================================
+   IND. HOUSES MENU — built to the same spec as ProjectsMenu:
+   identical panel geometry, grid, type scale, borders, hover
+   affordances and open/close behaviour. Keep the three header
+   menus in step when any one of them is restyled.
+
+   <IndHousesDropdown />  desktop mega-dropdown spanning the header
+                          width, one column per region, opens on
+                          hover, click or keyboard focus, closes on
+                          Escape, outside click, blur and route
+                          change.
+
+   <IndHousesAccordion /> mobile disclosure. There is a single
+                          region today, so the region heading is
+                          static rather than a second collapsible
+                          level — one tap reaches the link.
+   ============================================================ */
+
+const isIndHousesRoute = (pathname: string) => pathname.startsWith(IND_HOUSES_PATH);
+
+/* ---------------- Desktop dropdown ---------------- */
+export const IndHousesDropdown = () => {
+    const [open, setOpen] = useState(false);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const panelId = useId();
+    const pathname = usePathname();
+    const [lastPathname, setLastPathname] = useState(pathname);
+    const active = isIndHousesRoute(pathname);
+
+    // Close whenever the route changes — including on browser back/forward,
+    // where no link handler runs.
+    if (lastPathname !== pathname) {
+        setLastPathname(pathname);
+        setOpen(false);
+    }
+
+    useEffect(() => {
+        if (!open) return undefined;
+
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setOpen(false);
+        };
+        const onPointerDown = (event: PointerEvent) => {
+            if (!containerRef.current?.contains(event.target as Node)) setOpen(false);
+        };
+
+        document.addEventListener("keydown", onKeyDown);
+        document.addEventListener("pointerdown", onPointerDown);
+        return () => {
+            document.removeEventListener("keydown", onKeyDown);
+            document.removeEventListener("pointerdown", onPointerDown);
+        };
+    }, [open]);
+
+    useEffect(() => () => clearTimeout(closeTimer.current), []);
+
+    const cancelClose = () => clearTimeout(closeTimer.current);
+    const scheduleClose = () => {
+        cancelClose();
+        closeTimer.current = setTimeout(() => setOpen(false), 140);
+    };
+
+    return (
+        <div
+            ref={containerRef}
+            className="static"
+            onMouseEnter={() => {
+                cancelClose();
+                setOpen(true);
+            }}
+            onMouseLeave={scheduleClose}
+            onFocus={() => {
+                cancelClose();
+                setOpen(true);
+            }}
+            onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+            }}
+        >
+            <NavLink
+                href={IND_HOUSES_PATH}
+                onClick={() => setOpen(false)}
+                aria-expanded={open}
+                aria-haspopup="true"
+                aria-controls={panelId}
+                className={`flex items-center gap-1.5 whitespace-nowrap border-b-2 pb-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 ${active || open
+                    ? "border-brand-gold font-semibold text-brand-navy"
+                    : "border-transparent text-brand-navy hover:border-brand-gold/60"
+                    }`}
+            >
+                IND. HOUSES
+                <ChevronDown
+                    size={14}
+                    aria-hidden="true"
+                    className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+                />
+            </NavLink>
+
+            <div
+                id={panelId}
+                role="group"
+                aria-label="Individual houses by location"
+                inert={!open}
+                className={`absolute inset-x-0 top-full z-50 origin-top transition-all duration-300 ease-out ${open
+                    ? "visible translate-y-0 opacity-100"
+                    : "invisible -translate-y-2 opacity-0"
+                    }`}
+            >
+                <div className="container-x pt-2">
+                    <div className="overflow-hidden rounded-panel border border-brand-border bg-white shadow-menu">
+                        <div className="h-0.5 w-full bg-brand-gold" aria-hidden="true" />
+
+                        <div className="grid gap-8 p-7 md:grid-cols-3 lg:gap-10 lg:p-9">
+                            {IND_HOUSES_MENU_GROUPS.map((group) => (
+                                <div key={group.slug}>
+                                    <p className="flex items-center gap-2 pb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold">
+                                        <MapPin size={13} aria-hidden="true" />
+                                        {group.name}
+                                    </p>
+                                    <span className="mb-3 block h-px w-full bg-brand-border" aria-hidden="true" />
+
+                                    <ul className="flex flex-col gap-0.5">
+                                        {group.houses.map((house) => (
+                                            <li key={house.key}>
+                                                <Link
+                                                    href={house.path}
+                                                    onClick={() => setOpen(false)}
+                                                    className="group flex items-center justify-between gap-3 rounded-card px-3 py-2.5 transition-colors hover:bg-brand-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+                                                >
+                                                    <span className="flex flex-col">
+                                                        <span className="text-[14px] font-medium text-brand-navy transition-colors group-hover:text-brand-navy-hover">
+                                                            {house.label}
+                                                        </span>
+                                                        <span className="text-[11.5px] text-brand-muted">
+                                                            {house.locality}
+                                                        </span>
+                                                    </span>
+                                                    <ArrowRight
+                                                        size={14}
+                                                        aria-hidden="true"
+                                                        className="shrink-0 -translate-x-1 text-brand-gold opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                                                    />
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-border bg-brand-tint/70 px-7 py-4 lg:px-9">
+                            <p className="text-[12.5px] italic text-brand-muted">
+                                VMRDA &amp; APRERA approved individual housing layouts.
+                            </p>
+                            <Link
+                                href={IND_HOUSES_PATH}
+                                onClick={() => setOpen(false)}
+                                className="link-cta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+                            >
+                                All Individual Houses
+                                <ArrowRight size={13} aria-hidden="true" />
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+/* ---------------- Mobile accordion ---------------- */
+export const IndHousesAccordion = ({ onNavigate }: { onNavigate?: () => void }) => {
+    const pathname = usePathname();
+    const [open, setOpen] = useState(false);
+    const panelId = useId();
+    const active = isIndHousesRoute(pathname);
+
+    return (
+        <div className="border-b border-brand-border pb-1">
+            <div className="flex w-full items-center justify-between gap-2">
+                <NavLink
+                    href={IND_HOUSES_PATH}
+                    onClick={onNavigate}
+                    className={`flex min-h-[44px] flex-1 items-center text-[15px] font-medium transition-colors ${active ? "font-semibold text-brand-navy" : "text-brand-navy"
+                        }`}
+                >
+                    IND. HOUSES
+                </NavLink>
+                <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    onClick={() => setOpen((value) => !value)}
+                    className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center text-brand-navy"
+                    aria-label="Toggle Individual Houses dropdown"
+                >
+                    <ChevronDown
+                        size={18}
+                        aria-hidden="true"
+                        className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+                    />
+                </button>
+            </div>
+
+            <div
+                id={panelId}
+                inert={!open}
+                className={`grid transition-all duration-300 ease-in-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
+            >
+                <div className="overflow-hidden">
+                    <div className="mt-2 flex flex-col gap-1 rounded-card bg-white p-2">
+                        {IND_HOUSES_MENU_GROUPS.map((group) => (
+                            <div key={group.slug}>
+                                <p className="flex items-center gap-2 px-3 py-2.5 text-[13px] font-semibold uppercase tracking-wide text-brand-gold">
+                                    <MapPin size={13} aria-hidden="true" />
+                                    {group.name}
+                                </p>
+
+                                <ul className="ml-4 flex flex-col border-l border-brand-border pl-2">
+                                    {group.houses.map((house) => (
+                                        <li key={house.key}>
+                                            <Link
+                                                href={house.path}
+                                                onClick={onNavigate}
+                                                className="block rounded-control px-3 py-2 transition-colors hover:bg-brand-tint"
+                                            >
+                                                <span className="block text-[14px] font-medium text-brand-navy">
+                                                    {house.label}
+                                                </span>
+                                                <span className="block text-[11.5px] text-brand-muted">
+                                                    {house.locality}
+                                                </span>
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+
+                        <Link
+                            href={IND_HOUSES_PATH}
+                            onClick={onNavigate}
+                            className="link-cta mt-1 rounded-control px-3 py-2.5 hover:bg-brand-tint"
+                        >
+                            View All Ind. Houses
+                            <ArrowRight size={13} aria-hidden="true" />
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
