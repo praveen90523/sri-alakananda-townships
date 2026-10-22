@@ -12,7 +12,6 @@
 # environment settings, never in the repository.
 .env
 .env.*
-!.env.example
 *.local
 *.pem
 *.key

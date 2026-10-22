@@ -5,7 +5,7 @@ This is what came of them: what is now on the site, what is not, and what we
 need from you before more of it can be.
 
 The machine-readable version lives in
-[`frontend/src/data/clientData.js`](frontend/src/data/clientData.js) — that file
+[`frontend/src/data/clientData.ts`](frontend/src/data/clientData.ts) — that file
 holds every sheet verbatim, with a verification status on each field. Nothing in
 it reaches the website except where this document says so.
 
