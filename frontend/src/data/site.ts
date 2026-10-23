@@ -38,11 +38,11 @@ export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Sri Alakananda To
 export const TAGLINE = process.env.NEXT_PUBLIC_TAGLINE || "Building Tomorrow, Together";
 
 /* ---------- Contact (the "N" and "P" of NAP) ---------- */
-export const PHONE = process.env.NEXT_PUBLIC_PHONE || "+91 7997741233";
-export const PHONE_TEL = process.env.NEXT_PUBLIC_PHONE_TEL || "+917997741233";
-export const PHONE_DISPLAY = process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+91 79977 41233";
+export const PHONE = process.env.NEXT_PUBLIC_PHONE || "+91 9848811433";
+export const PHONE_TEL = process.env.NEXT_PUBLIC_PHONE_TEL || "+919848811433";
+export const PHONE_DISPLAY = process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+91 98488 11433";
 export const EMAIL = process.env.NEXT_PUBLIC_EMAIL || "srialakanandatpl@gmail.com";
-export const WHATSAPP_URL = process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://wa.me/917997741233";
+export const WHATSAPP_URL = process.env.NEXT_PUBLIC_WHATSAPP_URL || "https://wa.me/919848811433";
 
 /* ---------- Office Address & Maps ---------- */
 export const OFFICE_ADDRESS = process.env.NEXT_PUBLIC_OFFICE_ADDRESS || "Sri Alakananda Township Pvt Ltd, Dondaparthy, Visakhapatnam, Andhra Pradesh 530035";

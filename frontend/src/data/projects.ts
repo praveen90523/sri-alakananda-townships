@@ -980,7 +980,7 @@ const RAW_PROJECTS: RawProject[] = [
             },
             {
                 q: "How can I visit the site or enquire?",
-                a: "Book a site visit from this page, message us on WhatsApp, or call +91 7997741233. Site visits are free and guided, and there is no obligation afterwards.",
+                a: "Book a site visit from this page, message us on WhatsApp, or call +91 9848811433. Site visits are free and guided, and there is no obligation afterwards.",
             },
         ],
 
