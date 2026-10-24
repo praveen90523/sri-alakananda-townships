@@ -350,7 +350,7 @@ const Home = () => {
                 unchanged so the rhythm into "Why Sri Alakananda" below is
                 untouched. */}
             <section id="projects" className="scroll-mt-24 bg-brand-canvas lg:scroll-mt-28">
-                <div className="container-x pb-16 pt-10 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16">
+                <div className="container-x pb-14 pt-10 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-16">
                     <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                         <Reveal className="max-w-2xl">
                             <p className="eyebrow mb-3">Featured Projects</p>
@@ -576,7 +576,7 @@ const Home = () => {
                     </div>
 
                     {/* ---- The four steps ---- */}
-                    <div className="mt-16 border-t border-brand-border pt-14 lg:mt-20 lg:pt-16">
+                    <div className="mt-12 border-t border-brand-border pt-12 lg:mt-14 lg:pt-14">
                         <Reveal className="mb-12 max-w-2xl">
                             <p className="eyebrow mb-3">How It Works</p>
                             <h3 className="section-title-sm mb-4">

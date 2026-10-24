@@ -123,9 +123,13 @@
      breakpoint — only the max width differs. */
   .container-narrow { @apply mx-auto w-full max-w-[1120px] px-4 sm:px-8 lg:px-14; }
 
-  .section-pad { @apply py-14 sm:py-20; }
+  /* Two consecutive sections meet with BOTH paddings between them, so
+     each value here is half of the visible gap. Tightened Oct 2026:
+     the old py-20 / lg:py-28 left 160–224px of blank band between
+     sections on desktop. */
+  .section-pad { @apply py-12 sm:py-16; }
   /* Tighter rhythm for strips that sit between two full sections. */
-  .section-pad-sm { @apply py-11 sm:py-14; }
+  .section-pad-sm { @apply py-10 sm:py-12; }
 
   /* ------------------------------------------------------------
      BUTTONS — ONE global system.
@@ -482,7 +486,7 @@
      that carry a whole idea (hero-adjacent, final CTA, feature
      spreads). Nothing else may invent its own py-*.
      ------------------------------------------------------------ */
-  .section-pad-lg { @apply py-16 sm:py-24 lg:py-28; }
+  .section-pad-lg { @apply py-14 sm:py-16 lg:py-20; }
 
   /* ------------------------------------------------------------
      TYPOGRAPHY — two display sizes above the global h1/h2, used
