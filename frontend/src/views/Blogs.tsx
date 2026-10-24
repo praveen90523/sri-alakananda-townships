@@ -86,7 +86,7 @@ export default function Blogs({ blogs, loadFailed = false }: BlogsProps) {
         </div>
       </div>
 
-      <section className="py-12 sm:py-16 bg-white">
+      <section className="section-pad bg-white">
         <div className="container-x">
           {categories.length > 1 && (
             <div className="mb-10 sm:mb-12">

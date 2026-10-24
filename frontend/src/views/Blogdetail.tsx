@@ -465,7 +465,7 @@ export default function BlogDetail({ blog, html, relatedBlogs }: BlogDetailProps
                 RELATED ARTICLES
             ══════════════════════════════════════════════ */}
             {relatedBlogs.length > 0 && (
-                <section className="py-10 sm:py-14 md:py-16 bg-stone-50 border-t border-stone-100">
+                <section className="section-pad bg-stone-50 border-t border-stone-100">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="text-center mb-10 sm:mb-12">
                             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-2 tracking-tight">
@@ -533,7 +533,7 @@ export default function BlogDetail({ blog, html, relatedBlogs }: BlogDetailProps
             {/* ══════════════════════════════════════════════
                 CTA FOOTER
             ══════════════════════════════════════════════ */}
-            <section className="py-10 sm:py-14 md:py-16 bg-white border-t border-slate-100">
+            <section className="section-pad bg-white border-t border-slate-100">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4 tracking-tight">
                         Find Your Ideal Plot Today

@@ -50,7 +50,7 @@ const ArticlePage = ({ article }: { article: Article }) => {
 
     return (
         <>
-            <main className="bg-brand-canvas min-h-screen pb-16">
+            <main className="bg-brand-canvas min-h-screen pb-[var(--section-space)]">
                 {/* Article Header */}
                 <header className="bg-brand-navy text-white py-12 sm:py-16">
                     <div className="container-narrow max-w-4xl">

@@ -103,7 +103,7 @@ const IndHouses = () => {
                 </div>
             </section>
 
-            <div className="container-narrow py-12 sm:py-16">
+            <div className="container-narrow section-pad">
                 <Breadcrumbs trail={IND_HOUSES_SEO.breadcrumb} className="mb-8" />
 
                 {/* ============ SPEC STRIP ============ */}

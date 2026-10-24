@@ -692,7 +692,7 @@ const About = () => (
             aria-label="Portfolio at a glance"
             className="border-y border-brand-border bg-brand-canvas"
         >
-            <div className="container-x py-12 sm:py-14">
+            <div className="container-x section-pad-sm">
                 <Reveal variant="fade" className="mb-8">
                     <p className="eyebrow">Our Portfolio at a Glance</p>
                 </Reveal>

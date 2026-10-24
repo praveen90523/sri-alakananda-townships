@@ -118,7 +118,7 @@ const PropertyGuide = () => {
                     </div>
                 </div>
 
-                <section className="bg-white py-12 sm:py-16">
+                <section className="bg-white section-pad">
                     <div className="container-narrow">
                         <div className="mx-auto max-w-3xl text-center sm:text-left">
                             <p className="eyebrow mb-3">Independent Buyer Guidance</p>
@@ -179,7 +179,7 @@ const PropertyGuide = () => {
                 </section>
 
                 {PROPERTY_GUIDE_SEO?.faqs && (
-                    <section className="bg-brand-canvas py-12 sm:py-16 border-t border-brand-border">
+                    <section className="bg-brand-canvas section-pad border-t border-brand-border">
                         <div className="container-narrow">
                             <Faq entries={PROPERTY_GUIDE_SEO.faqs} eyebrow="Common Questions" />
                         </div>

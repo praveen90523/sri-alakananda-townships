@@ -614,7 +614,7 @@ const Projects = () => {
             </section>
 
             {/* ============ CTA STRIP ============ */}
-            <section className="bg-brand-navy py-14 sm:py-16">
+            <section className="bg-brand-navy section-pad">
                 <div className="container-x flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
                     <div>
                         <p className="eyebrow mb-2">

@@ -25,7 +25,7 @@ const Terms = () => {
                 </div>
             </div>
 
-            <section className="bg-white py-12 sm:py-16">
+            <section className="bg-white section-pad">
                 <div className="container-x max-w-4xl">
                     <Reveal className="space-y-10 text-brand-navy">
                         <div className="prose prose-slate max-w-none">

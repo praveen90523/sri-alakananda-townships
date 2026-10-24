@@ -309,7 +309,7 @@ const Home = () => {
                 See COMPANY_STATS in data/projects.ts for the arithmetic;
                 this section only labels and displays it. */}
             <section aria-label="Company scale" className="border-b border-brand-border bg-white">
-                <div className="container-x py-10 sm:py-12">
+                <div className="container-x section-pad-sm">
                     <Reveal variant="fade" className="mb-6 sm:mb-8">
                         <p className="eyebrow">Our Project Portfolio</p>
                     </Reveal>
@@ -343,14 +343,11 @@ const Home = () => {
             </section>
 
             {/* ============ 3. FEATURED PROJECTS ============
-                Top padding is intentionally tighter than section-pad-lg's:
-                the trust strip just above already carries its own py-10/12,
-                so the full rhythm stacked on top of that read as a dead gap
-                between the numbers and this heading. Bottom padding is
-                unchanged so the rhythm into "Why Sri Alakananda" below is
-                untouched. */}
+                On the shared section rhythm like every other band — its
+                old hand-set bottom padding (up to 112px) was the widest
+                gap on the page, after the last row of cards. */}
             <section id="projects" className="scroll-mt-24 bg-brand-canvas lg:scroll-mt-28">
-                <div className="container-x pb-14 pt-10 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-16">
+                <div className="container-x section-pad">
                     <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                         <Reveal className="max-w-2xl">
                             <p className="eyebrow mb-3">Featured Projects</p>

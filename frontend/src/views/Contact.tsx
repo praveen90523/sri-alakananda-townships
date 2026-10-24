@@ -219,7 +219,7 @@ const Contact = () => {
                 </div>
 
                 {/* ---- Reassurance strip ---- */}
-                <div className="container-narrow pb-14 sm:pb-20">
+                <div className="container-narrow pb-[var(--section-space)]">
                     <Reveal>
                         <ul className="grid gap-5 border-t border-brand-border pt-8 sm:grid-cols-3 sm:gap-8">
                             {ASSURANCES.map(({ icon: Icon, text }) => (

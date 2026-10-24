@@ -713,7 +713,7 @@ const ProjectDetail = ({ city, slug }: ProjectDetailProps) => {
                 </div>
             </section>
 
-            <div className="container-x max-w-[1120px] py-12 sm:py-16">
+            <div className="container-x max-w-[1120px] section-pad">
                 {/* ============ 4. PROJECT INTRODUCTION ============ */}
                 <Section
                     id="overview"
@@ -1168,7 +1168,7 @@ const ProjectDetail = ({ city, slug }: ProjectDetailProps) => {
                 body={`Explore the layout, understand the surroundings and experience the location in person. Site visits to ${project.locality} are free and guided, with no obligation afterwards.`}
             />
 
-            <div className="container-x max-w-[1120px] py-12 sm:py-16">
+            <div className="container-x max-w-[1120px] section-pad">
                 {/* ============ 15. ENQUIRY / WHATSAPP ============ */}
                 <Section
                     id="enquire"

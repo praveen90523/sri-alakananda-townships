@@ -123,13 +123,24 @@
      breakpoint — only the max width differs. */
   .container-narrow { @apply mx-auto w-full max-w-[1120px] px-4 sm:px-8 lg:px-14; }
 
-  /* Two consecutive sections meet with BOTH paddings between them, so
-     each value here is half of the visible gap. Tightened Oct 2026:
-     the old py-20 / lg:py-28 left 160–224px of blank band between
-     sections on desktop. */
-  .section-pad { @apply py-12 sm:py-16; }
+  /* SECTION RHYTHM — one value for the whole site.
+
+     Every section pads its top AND its bottom, so where two meet the
+     visible gap is the sum of both: --section-space is HALF the gap.
+     Measured Oct 2026, each gap on the site was exactly this padding
+     stacked twice (80 + 80 = 160px on desktop) — nothing else was
+     adding to it. The gap is now 56px on phones, 64px on tablets,
+     80px on desktop.
+
+     Use these classes for section padding; never a hand-picked py-*,
+     which is how pages drifted onto five different rhythms. */
+  :root { --section-space: 1.75rem; }
+  @media (min-width: 640px) { :root { --section-space: 2rem; } }
+  @media (min-width: 1024px) { :root { --section-space: 2.5rem; } }
+
+  .section-pad { padding-block: var(--section-space); }
   /* Tighter rhythm for strips that sit between two full sections. */
-  .section-pad-sm { @apply py-10 sm:py-12; }
+  .section-pad-sm { padding-block: calc(var(--section-space) * 0.8); }
 
   /* ------------------------------------------------------------
      BUTTONS — ONE global system.
@@ -486,7 +497,10 @@
      that carry a whole idea (hero-adjacent, final CTA, feature
      spreads). Nothing else may invent its own py-*.
      ------------------------------------------------------------ */
-  .section-pad-lg { @apply py-14 sm:py-16 lg:py-20; }
+  /* Same space as .section-pad (see SECTION RHYTHM above): a larger
+     value here is what stacked into the widest gaps. The class stays
+     so the bands that use it can be told apart. */
+  .section-pad-lg { padding-block: var(--section-space); }
 
   /* ------------------------------------------------------------
      TYPOGRAPHY — two display sizes above the global h1/h2, used
