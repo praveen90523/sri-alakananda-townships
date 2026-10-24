@@ -85,6 +85,10 @@ export interface ImageAsset {
     height?: number;
     srcSet?: string;
     note?: string;
+    /** CSS object-position for a full-bleed hero, e.g. "72% 32%". A hero
+     *  that declares one was framed for the banner, so it is also served
+     *  at full viewport width rather than the card-sized default. */
+    position?: string;
 }
 
 /** A shareable copy of the sanctioned layout. */

@@ -578,6 +578,19 @@ const ProjectDetail = ({ city, slug }: ProjectDetailProps) => {
                             alt={hero?.alt ?? `${project.name} at ${project.address}`}
                             loading="eager"
                             className="hero-media"
+                            /* A hero framed for the banner (see ImageAsset.position)
+                               is cropped around its subject. `sizes` is the width
+                               it actually renders at under object-cover: on the
+                               taller phone and tablet heroes a 16:9 image is drawn
+                               ~2.5× and ~1.2× the viewport width. */
+                            {...(hero?.position
+                                ? {
+                                      sizes: "(max-width: 639px) 250vw, (max-width: 1023px) 120vw, 100vw",
+                                      width: hero.width,
+                                      height: hero.height,
+                                      style: { objectPosition: hero.position },
+                                  }
+                                : {})}
                         />
                         <div
                             className="hero-scrim-deep pointer-events-none absolute inset-0"

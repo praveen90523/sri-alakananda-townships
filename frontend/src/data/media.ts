@@ -497,6 +497,22 @@ export const media: MediaTable = {
       },
     },
     "bhadradri-ind-house": {
+      /* Project-page hero only, supplied by the client Oct 2026. The
+         card, the Ind. Houses page and the share image keep the
+         projectPhotos photograph above.
+
+         1672×941 (16:9) background with no text in it. The Google
+         signage sits at ~68–93% across and ~33–44% down. A phone
+         shows only ~40% of the width, so the focus sits far right (90%)
+         to keep the whole sign in frame; wide screens crop only the
+         top and bottom, where 32% keeps the building and the road. */
+      hero: {
+        src: "/images/bhadradri-google-datacenter.png",
+        alt: "Bhadradri banner — the Google data center in Visakhapatnam",
+        width: 1672,
+        height: 941,
+        position: "90% 32%",
+      },
       masterPlan: {
         src: "/images/bhadradri-master-plan.jpg",
         alt: "Bhadradri approved layout plan showing 54 plots, connected 40 ft wide roads and the open space park",
