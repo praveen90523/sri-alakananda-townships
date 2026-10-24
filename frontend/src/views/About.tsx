@@ -182,6 +182,25 @@ const REGION_COPY: Record<string, string> = {
         "Our portfolio also extends toward the Anakapalli region and the surrounding highway corridor.",
 };
 
+/* The client asked (Oct 2026) for the Vizianagaram card on THIS page
+   to lead with Bhogapuram, with the district as its label. Only the
+   card's presentation changes: the localities and the layout count
+   still come from LOCATION_GROUPS. The link searches the Projects page
+   for "Bhogapuram", which matches the layouts whose locality is
+   Bhogapuram (AERO Connect today) and picks up any added later. */
+const REGION_CARD_OVERRIDES: Record<
+    string,
+    { name: string; label: string; copy: (count: number) => string; href: string }
+> = {
+    vizianagaram: {
+        name: "Bhogapuram",
+        label: "Vizianagaram District",
+        copy: (count) =>
+            `Bhogapuram is a key development location in Vizianagaram district, where ${count} of our layouts are located across the region.`,
+        href: "/projects?city=vizianagaram&q=Bhogapuram",
+    },
+};
+
 /* ---- 11. Why location matters ---- */
 const LOCATION_FACTORS = [
     {
@@ -582,7 +601,10 @@ const About = () => (
                 </Reveal>
 
                 <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                    {LOCATION_GROUPS.map((group, index) => (
+                    {LOCATION_GROUPS.map((group, index) => {
+                        const override = REGION_CARD_OVERRIDES[group.slug];
+                        const name = override?.name ?? group.name;
+                        return (
                         <Reveal as="li" key={group.slug} delay={index * 90} className="h-full">
                             <div className="card-premium p-6 sm:p-7">
                                 <div className="flex items-center gap-3">
@@ -591,17 +613,18 @@ const About = () => (
                                     </span>
                                     <div>
                                         <h3 className="font-serif text-[22px] font-semibold leading-tight text-brand-navy">
-                                            {group.name}
+                                            {name}
                                         </h3>
                                         <p className="numeric mt-0.5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-brand-gold">
-                                            {group.count}{" "}
-                                            {group.count === 1 ? "development" : "developments"}
+                                            {override
+                                                ? override.label
+                                                : `${group.count} ${group.count === 1 ? "development" : "developments"}`}
                                         </p>
                                     </div>
                                 </div>
 
                                 <p className="mt-5 text-[14px] leading-[1.75] text-brand-muted">
-                                    {REGION_COPY[group.slug]}
+                                    {override ? override.copy(group.count) : REGION_COPY[group.slug]}
                                 </p>
 
                                 <p className="mt-4 text-[13px] leading-[1.7] text-brand-navy">
@@ -610,15 +633,16 @@ const About = () => (
                                 </p>
 
                                 <Link
-                                    href={`/projects?city=${group.slug}`}
+                                    href={override?.href ?? `/projects?city=${group.slug}`}
                                     className="link-cta mt-6 border-t border-brand-border pt-4"
                                 >
-                                    Explore {group.name} Projects
+                                    Explore {name} Projects
                                     <ArrowRight size={13} aria-hidden="true" />
                                 </Link>
                             </div>
                         </Reveal>
-                    ))}
+                        );
+                    })}
                 </ul>
             </div>
         </section>
