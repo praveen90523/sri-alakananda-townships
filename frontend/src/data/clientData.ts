@@ -167,13 +167,12 @@ export const CLIENT_SHEETS: Record<string, ClientSheet> = {
             status: VERIFICATION.CONFIRMED,
         },
         unverified: {
-            /* THE BIG ONE. See DATA_CONFLICTS — this is both a different
-               number and a different unit, and the page keeps saying
-               "50 Houses" until a human resolves it. */
+            /* Resolved 24 Oct 2026: the client confirmed 54 plots, and
+               the site publishes that figure. See DATA_CONFLICTS. */
             unitCount: {
                 clientValue: "54 plots",
-                publishedValue: "50 Houses",
-                status: VERIFICATION.CONFLICT,
+                publishedValue: "54 Plots",
+                status: VERIFICATION.CONFIRMED,
             },
             facings: { value: "South, East, North", status: VERIFICATION.NEEDS_VERIFICATION },
             commercial: {
@@ -502,7 +501,7 @@ export const DATA_CONFLICTS = [
         client: "54 plots",
         severity: "high",
         note: "Differs in BOTH the number and the unit. 'Houses' and 'plots' are different products with different pricing, financing and approvals, so this cannot be treated as a count correction.",
-        resolution: "Page keeps '50 Houses'. Needs the sanctioned layout and the current sales position.",
+        resolution: "RESOLVED 24 Oct 2026 — the client confirmed 54 plots; the site publishes '54 Plots'.",
     },
     {
         project: "vrindhavan-layout",
@@ -598,7 +597,7 @@ export const DATA_CONFLICTS = [
         published: "VMRDA & AP RERA APPROVED",
         client: "VMRDA, Approved (no mention of AP RERA)",
         severity: "low",
-        resolution: "Page unchanged.",
+        resolution: "RESOLVED 24 Oct 2026 — the client confirmed VMRDA (L.P. No. 124/2021) and AP RERA approval; both are published.",
     },
     {
         project: "aero-connect",
@@ -641,7 +640,7 @@ export const VERIFICATION_QUEUE = [
     },
     {
         item: "Bhadradri: houses or plots, and how many",
-        detail: "Published as 50 Houses; the sheet says 54 plots. Both the number and the product type are in question.",
+        detail: "RESOLVED 24 Oct 2026 — the client confirmed 54 plots, which the site now publishes.",
         blocks: "Correcting the card, the page, the FAQ and the structured data.",
     },
     {

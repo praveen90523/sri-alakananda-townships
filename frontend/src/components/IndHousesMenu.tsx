@@ -160,7 +160,7 @@ export const IndHousesDropdown = () => {
 
                         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-border bg-brand-tint/70 px-7 py-4 lg:px-9">
                             <p className="text-[12.5px] italic text-brand-muted">
-                                VMRDA &amp; APRERA approved individual housing layouts.
+                                VMRDA &amp; AP RERA approved individual housing layouts.
                             </p>
                             <Link
                                 href={IND_HOUSES_PATH}

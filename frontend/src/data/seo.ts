@@ -135,7 +135,7 @@ export const STATIC_ROUTES: RouteSeo[] = [
             {
                 q: "What type of property does Sri Alakananda Townships offer?",
                 a:
-                    `Residential plots in approved layouts and one individual-house development (Bhadradri, ${HOUSE_PROJECTS[0]?.plots ?? "50 Houses"}). ` +
+                    `Residential plots in approved layouts and one individual-house development (Bhadradri, ${HOUSE_PROJECTS[0]?.plots ?? "54 Plots"}). ` +
                     `There are currently ${PLOT_PROJECTS.length} plotted layouts.`,
             },
             {
@@ -199,7 +199,7 @@ export const STATIC_ROUTES: RouteSeo[] = [
         path: "/projects/independent-houses",
         title: "Individual Houses in Visakhapatnam | Sri Alakananda Townships",
         description:
-            `Bhadradri Individual Houses — ${HOUSE_PROJECTS[0]?.extent ?? "4 Acres"}, ${HOUSE_PROJECTS[0]?.plots ?? "50 Houses"} on plots of ` +
+            `Bhadradri Individual Houses — ${HOUSE_PROJECTS[0]?.extent ?? "4 Acres"}, ${HOUSE_PROJECTS[0]?.plots ?? "54 Plots"} on plots of ` +
             `${HOUSE_PROJECTS[0]?.size ?? "133 - 167 Sq. Yds"} at Chinnapuram Junction, Visakhapatnam. VMRDA and AP RERA approved.`,
         breadcrumb: [
             { name: "Home", path: "/" },
@@ -671,7 +671,7 @@ export const projectListingLd = (project: Project): JsonLdNode => ({
     ...(project.extent ? { additionalProperty: [
         { "@type": "PropertyValue", name: "Total Extent", value: project.extent },
         ...(project.plots
-            ? [{ "@type": "PropertyValue", name: project.type === "Ind. Houses" ? "Total Houses" : "Total Plots", value: project.plots }]
+            ? [{ "@type": "PropertyValue", name: /Houses$/i.test(project.plots) ? "Total Houses" : "Total Plots", value: project.plots }]
             : []),
         ...(project.size ? [{ "@type": "PropertyValue", name: "Plot Size", value: project.size }] : []),
         { "@type": "PropertyValue", name: "Layout Permission", value: project.lpNo },

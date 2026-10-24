@@ -521,7 +521,8 @@ const ProjectDetail = ({ city, slug }: ProjectDetailProps) => {
         { icon: Ruler, label: "Total Extent", value: project.extent },
         {
             icon: LandPlot,
-            label: project.type === "Ind. Houses" ? "Total Houses" : "Total Plots",
+            /* Unit from the published count, as on ProjectCard. */
+            label: /Houses$/i.test(project.plots ?? "") ? "Total Houses" : "Total Plots",
             value: project.plots,
         },
         { icon: Tag, label: "Type", value: project.type === "Plots" ? "Residential Plots" : project.type },

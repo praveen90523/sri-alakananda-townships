@@ -499,7 +499,7 @@ export const media: MediaTable = {
     "bhadradri-ind-house": {
       masterPlan: {
         src: "/images/bhadradri-master-plan.jpg",
-        alt: "Bhadradri approved layout plan showing 54 plots, 40 ft & 30 ft wide roads, park and amenity space",
+        alt: "Bhadradri approved layout plan showing 54 plots, connected 40 ft wide roads and the open space park",
       },
     },
     "ramabhanam": {

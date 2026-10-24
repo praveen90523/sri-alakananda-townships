@@ -55,7 +55,9 @@ const ProjectCard = ({ project, variant = "full", imageLoading = "lazy" }: Proje
         { icon: Ruler, label: "Extent", value: project.extent },
         {
             icon: LandPlot,
-            label: project.type === "Ind. Houses" ? "Houses" : "Plots",
+            /* The unit published with the count, not the project type:
+               Bhadradri is an Ind. Houses project sold as 54 plots. */
+            label: /Houses$/i.test(project.plots ?? "") ? "Houses" : "Plots",
             value: project.plots?.replace(/\s*(Plots|Houses)$/i, ""),
         },
         { icon: MapPin, label: "Plot Size", value: project.size },

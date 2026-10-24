@@ -477,10 +477,14 @@ const RAW_PROJECTS: RawProject[] = [
         seo: {
             title: "Bhadradri | Residential Plots at Chinnapuram, Visakhapatnam",
             description:
-                "Bhadradri — VMRDA approved residential plots at Chinnapuram Junction, Visakhapatnam. 4 acres, 54 plots, L.P. No. 124/2021.",
+                "Bhadradri — VMRDA and AP RERA approved residential plots at Chinnapuram Junction, Visakhapatnam. 4 acres, 54 plots, L.P. No. 124/2021.",
         },
-        status: ["VMRDA APPROVED"],
-        cardStatus: "VMRDA Approved",
+        /* Roads, amenities and approvals confirmed by the client on
+           24 Oct 2026: 54 plots, every road 40 ft wide and connected (no
+           30 ft roads), open space park, walking track and children's
+           play area, VMRDA (L.P. No. 124/2021) and AP RERA approved. */
+        status: ["VMRDA & AP RERA APPROVED"],
+        cardStatus: "VMRDA & AP RERA Approved",
         category: "ongoing",
         extent: "4 Acres",
         plots: "54 Plots",
@@ -490,11 +494,12 @@ const RAW_PROJECTS: RawProject[] = [
         surveyNumbers:
             "Survey No. 37/4, 6, 7, 10 & 40/1 of Chinnapuram Junction, Nerellavalasa locality/village, Padmanabham Mandal, Visakhapatnam District, to an extent of 3.5809 acres. L.P.No. 124/2021/1167/VMRDA/DPMS — Visakhapatnam Metropolitan Region Development Authority (VMRDA).",
         overview: [
-            "Bhadradri (L.P. No. 124/2021) is a VMRDA approved plotted development at Chinnapuram Junction near Nerellavalasa, Padmanabham Mandal, Visakhapatnam District — 4 acres laid out as 54 plots from 133 to 167 square yards (30' × 40' = 133 Sq. Yds and other sizes).",
-            "The approved layout features 40-feet and 30-feet wide blacktop roads, street lighting, drinking water, avenue plantation, children's play area, parks, drainage system, overhead tank, amenity space, and a gated community — with South, East, and North facing plots available.",
+            "Bhadradri (L.P. No. 124/2021) is a VMRDA and AP RERA approved plotted development at Chinnapuram Junction near Nerellavalasa, Padmanabham Mandal, Visakhapatnam District — 4 acres laid out as 54 plots from 133 to 167 square yards (30' × 40' = 133 Sq. Yds and other sizes).",
+            "Every road in the approved layout is 40 feet wide and fully connected, with blacktop surfacing, street lighting, drinking water, avenue plantation, an open space park, a walking track, a children's play area, a drainage system and a gated community — with South, East, and North facing plots available.",
         ],
         highlights: features([
             "VMRDA Approved Layout",
+            "AP RERA Approved Layout",
             "Near to Visakhapatnam International Airport",
             "Near to Railway Station",
             "Near to IT & Industrial Hubs",
@@ -504,12 +509,13 @@ const RAW_PROJECTS: RawProject[] = [
             "Well Connected by Wide Roads",
         ]),
         amenities: features([
-            "Black Top Roads",
+            "40 ft Wide Black Top Roads",
             "Street Lighting",
             "Drinking Water",
             "Avenue Plantation",
+            "Open Space Park",
+            "Walking Track",
             "Children's Play Area",
-            "Parks",
             "Drainage System",
             "Gated Community",
         ]),
@@ -532,10 +538,9 @@ const RAW_PROJECTS: RawProject[] = [
         ],
         masterPlanFacts: [
             { label: "Total Plots", value: "54 Plots" },
-            { label: "Main Road", value: "40 ft Wide Roads" },
-            { label: "Internal Roads", value: "30 ft Wide Roads" },
-            { label: "Open Space", value: "Park, Amenity Space & Overhead Tank" },
-            { label: "Approval", value: "VMRDA Approved (L.P. No. 124/2021)" },
+            { label: "Roads", value: "All Roads 40 ft Wide, Fully Connected" },
+            { label: "Amenities", value: "Open Space Park, Walking Track & Children's Play Area" },
+            { label: "Approvals", value: "VMRDA Approved (L.P. No. 124/2021) & AP RERA Approved" },
         ],
         legacySlugs: ["bhadradri"],
     },

@@ -49,7 +49,7 @@ const AMENITIES = BHADRADRI.amenities;
 const SPECS = [
     { icon: FileText, label: "L.P. No.", value: BHADRADRI.lpNo },
     { icon: Ruler, label: "Total Extent", value: BHADRADRI.extent },
-    { icon: HomeIcon, label: "Total Houses", value: BHADRADRI.plots },
+    { icon: HomeIcon, label: "Total Plots", value: BHADRADRI.plots },
     { icon: MapPin, label: "Plot Size", value: BHADRADRI.size },
 ];
 
@@ -86,7 +86,7 @@ const IndHouses = () => {
                             Individual Houses
                         </span>
                         <span className="rounded-full bg-brand-navy/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-                            VMRDA &amp; APRERA Approved
+                            VMRDA &amp; AP RERA Approved
                         </span>
                     </div>
                     <h1 className="mb-3 font-serif font-bold text-white">
