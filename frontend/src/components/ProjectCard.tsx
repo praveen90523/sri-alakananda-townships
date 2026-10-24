@@ -115,7 +115,7 @@ const ProjectCard = ({ project, variant = "full", imageLoading = "lazy" }: Proje
                         and putting it here buys the card body back for facts. */}
                     <span className="absolute inset-x-4 bottom-3 flex items-center gap-1.5 text-[12.5px] font-medium text-white drop-shadow-sm">
                         <MapPin size={14} className="shrink-0 text-brand-gold" aria-hidden="true" />
-                        <span className="truncate">{project.address}</span>
+                        <span className="line-clamp-2">{project.address}</span>
                     </span>
                 </div>
 

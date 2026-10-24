@@ -671,7 +671,7 @@ const About = () => (
                                                         {project.name}
                                                     </span>
                                                     <span className="block text-[12.5px] text-brand-muted">
-                                                        {project.locality}
+                                                        {project.address}
                                                     </span>
                                                 </span>
                                             </Link>

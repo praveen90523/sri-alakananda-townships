@@ -1586,8 +1586,16 @@ const RAW_PROJECTS: RawProject[] = [
 
 /* ---------- Derived, normalised project list ---------- */
 export const PROJECTS: Project[] = RAW_PROJECTS.map((project): Project => {
-    const address = `${project.locality}, ${project.region}`;
-    const mapQuery = encodeURIComponent(`${address}, Andhra Pradesh`);
+    /* The location line shown everywhere a project is listed: the
+       published locality plus the district from the project's own
+       record ("Tallapalem, Anakapalli District"). `district` is the
+       survey-backed district, so Sai Vijaya Phase-3 reads Vizianagaram
+       District even though the menus group it under Visakhapatnam —
+       see the header note, conflict (4). */
+    const address = `${project.locality}, ${project.district ?? `${project.region} District`}`;
+    /* The map search keeps the locality + region query it has always
+       used, so no pin moves. */
+    const mapQuery = encodeURIComponent(`${project.locality}, ${project.region}, Andhra Pradesh`);
     /* The card / hero photograph comes from src/data/media.ts, keyed by
        slug — this file owns project facts, that file owns imagery. */
     const image = projectImage(project.slug);
@@ -1761,7 +1769,7 @@ export const IND_HOUSES_MENU_GROUPS = CITIES.map((city) => ({
     ).map((project) => ({
         key: project.slug,
         label: project.housesMenuLabel ?? project.name,
-        locality: project.locality,
+        locality: project.address,
         path: project.path,
     })),
 })).filter((group) => group.houses.length > 0);

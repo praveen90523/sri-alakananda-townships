@@ -230,7 +230,7 @@ const Locations = () => (
                         {
                             icon: Building2,
                             label: "Independent Houses",
-                            body: "Bhadradri, at Chinnapuram Junction in Visakhapatnam.",
+                            body: "Bhadradri, at Chinnapuram Junction, Nerellavalasa, Visakhapatnam District.",
                             to: "/projects/independent-houses",
                         },
                     ].map((item, index) => (

@@ -526,7 +526,7 @@ const ProjectDetail = ({ city, slug }: ProjectDetailProps) => {
             value: project.plots,
         },
         { icon: Tag, label: "Type", value: project.type === "Plots" ? "Residential Plots" : project.type },
-        { icon: MapPin, label: "Location", value: project.locality },
+        { icon: MapPin, label: "Location", value: project.address },
         { icon: CheckCircle2, label: "Status", value: project.badge },
     ].filter((fact) => Boolean(fact.value));
 
@@ -613,7 +613,7 @@ const ProjectDetail = ({ city, slug }: ProjectDetailProps) => {
                         <Reveal immediate delay={180}>
                             <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-white/90 sm:text-[17px]">
                                 <MapPin size={17} className="shrink-0 text-brand-gold" aria-hidden="true" />
-                                {project.locality}
+                                {project.address}
                                 {project.landmark && (
                                     <span className="text-white/75">· Near {project.landmark}</span>
                                 )}

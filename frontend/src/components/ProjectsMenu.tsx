@@ -18,7 +18,7 @@ const TYPE_LINKS = [
     },
     {
         label: "Independent Houses",
-        note: "Bhadradri, Visakhapatnam",
+        note: "Bhadradri, Visakhapatnam District",
         path: "/projects/independent-houses",
     },
     {
@@ -239,7 +239,7 @@ export const ProjectsMegaMenu = () => {
                                                             {project.menuLabel}
                                                         </span>
                                                         <span className="text-[11.5px] text-brand-muted">
-                                                            {project.locality}
+                                                            {project.address}
                                                         </span>
                                                     </span>
                                                     <ArrowRight
@@ -365,7 +365,7 @@ export const ProjectsAccordion = ({ onNavigate }: { onNavigate?: () => void }) =
                                                                 {project.menuLabel}
                                                             </span>
                                                             <span className="block text-[11.5px] text-brand-muted">
-                                                                {project.locality}
+                                                                {project.address}
                                                             </span>
                                                         </Link>
                                                     </li>
