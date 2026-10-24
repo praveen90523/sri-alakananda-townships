@@ -42,7 +42,7 @@ import {
     SITE_NAME,
 } from "../data/site";
 import { routeSeoFor } from "../data/seo";
-import { WHY_CHOOSE_MEDIA, ABOUT_MEDIA, HOME_HERO } from "../data/media";
+import { HOME_HERO } from "../data/media";
 
 /* ============================================================
    HOME — the page behaves like a salesperson, in order:
@@ -536,37 +536,27 @@ const Home = () => {
             {/* ============ 6. ABOUT ============ */}
             <section id="about" className="scroll-mt-24 bg-brand-canvas lg:scroll-mt-28">
                 <div className="container-x section-pad-lg">
-                    <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-                        <Reveal variant="left" className="order-2 lg:order-1">
-                            <div className="media-frame media-zoom group frame-4x3 lg:aspect-[5/4]">
-                                {/* eslint-disable-next-line @next/next/no-img-element -- already responsive: src/data/media.ts builds the srcSet */}
-                                <img
-                                    src={ABOUT_MEDIA.src}
-                                    srcSet={ABOUT_MEDIA.srcSet}
-                                    sizes="(min-width: 1024px) 45vw, 92vw"
-                                    alt={ABOUT_MEDIA.alt}
-                                    loading="lazy"
-                                    decoding="async"
-                                />
-                            </div>
+                    {/* No photograph: the stock image of a planner that sat
+                        here showed no Sri Alakananda site and was removed at
+                        the client's request (Oct 2026). The introduction
+                        takes its column; the pillars sit beside it. */}
+                    <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+                        <Reveal>
+                            <p className="eyebrow mb-3">Who We Are</p>
+                            <h2 className="section-title mb-5">
+                                Approved and Planned
+                                <br className="hidden sm:block" /> Before a Plot Is Sold.
+                            </h2>
+                            <p className="section-lede max-w-xl">
+                                Sri Alakananda Townships develops sanctioned, plotted
+                                communities across the Visakhapatnam region. We handle the
+                                part that decides whether land is worth buying — the
+                                approval, the title, and the infrastructure that goes in
+                                before a single plot is sold.
+                            </p>
                         </Reveal>
 
-                        <div className="order-1 lg:order-2">
-                            <Reveal>
-                                <p className="eyebrow mb-3">Who We Are</p>
-                                <h2 className="section-title mb-5">
-                                    Approved and Planned
-                                    <br className="hidden sm:block" /> Before a Plot Is Sold.
-                                </h2>
-                                <p className="section-lede mb-10 max-w-xl">
-                                    Sri Alakananda Townships develops sanctioned, plotted
-                                    communities across the Visakhapatnam region. We handle the
-                                    part that decides whether land is worth buying — the
-                                    approval, the title, and the infrastructure that goes in
-                                    before a single plot is sold.
-                                </p>
-                            </Reveal>
-
+                        <div>
                             <ul className="flex flex-col gap-5">
                                 {ABOUT_PILLARS.map(({ icon: Icon, title, body }, index) => (
                                     <Reveal as="li" key={title} delay={index * 90}>
@@ -634,7 +624,11 @@ const Home = () => {
             {/* ============ 7. WHY INVEST ============ */}
             <section id="invest" className="scroll-mt-24 bg-white lg:scroll-mt-28">
                 <div className="container-x section-pad-lg">
-                    <div className="grid items-start gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-16">
+                    {/* No photograph: the stock tree-lined road that filled
+                        a right-hand column here showed no Sri Alakananda
+                        site and was removed at the client's request
+                        (Oct 2026). The section now runs the full width. */}
+                    <div>
                         <div>
                             <Reveal className="mb-10 max-w-2xl">
                                 <p className="eyebrow mb-3">Investment Guide</p>
@@ -648,7 +642,7 @@ const Home = () => {
                                 </p>
                             </Reveal>
 
-                            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
                                 {INVEST_POINTS.map(({ icon: Icon, title, body }, index) => (
                                     <Reveal as="li" key={title} delay={(index % 2) * 90} className="h-full">
                                         <div className="feature-card group">
@@ -708,20 +702,6 @@ const Home = () => {
                                 </div>
                             </Reveal>
                         </div>
-
-                        <Reveal variant="left" className="lg:sticky lg:top-32">
-                            <div className="media-frame media-zoom group h-80 sm:h-[420px] lg:h-[560px]">
-                                {/* eslint-disable-next-line @next/next/no-img-element -- already responsive: src/data/media.ts builds the srcSet */}
-                                <img
-                                    src={WHY_CHOOSE_MEDIA.src}
-                                    srcSet={WHY_CHOOSE_MEDIA.srcSet}
-                                    sizes="(min-width: 1024px) 40vw, 92vw"
-                                    alt={WHY_CHOOSE_MEDIA.alt}
-                                    loading="lazy"
-                                    decoding="async"
-                                />
-                            </div>
-                        </Reveal>
                     </div>
                 </div>
             </section>

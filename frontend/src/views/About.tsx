@@ -37,7 +37,6 @@ import {
     PROJECTS,
     SITE_VISIT_PATH,
 } from "../data/projects";
-import { ABOUT_MEDIA } from "../data/media";
 import { routeSeoFor } from "../data/seo";
 
 /* ============================================================
@@ -356,29 +355,19 @@ const About = () => (
         {/* ============ 2. WHO WE ARE ============ */}
         <section className="bg-white" aria-labelledby="who-we-are">
             <div className="container-x section-pad-lg">
-                <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-                    <Reveal variant="left" className="order-2 lg:order-1">
-                        <div className="media-frame media-zoom group frame-4x3 lg:aspect-[4/5]">
-                            {/* eslint-disable-next-line @next/next/no-img-element -- already responsive: src/data/media.ts builds the srcSet */}
-                            <img
-                                src={ABOUT_MEDIA.src}
-                                srcSet={ABOUT_MEDIA.srcSet}
-                                sizes="(min-width: 1024px) 42vw, 92vw"
-                                alt={ABOUT_MEDIA.alt}
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </div>
+                {/* No photograph: the stock image of a planner that sat in
+                    the left column showed no Sri Alakananda site and was
+                    removed at the client's request (Oct 2026). The heading
+                    takes that column and the copy the wider one. */}
+                <div className="grid items-start gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+                    <Reveal className="lg:sticky lg:top-32">
+                        <p className="eyebrow mb-3">Who We Are</p>
+                        <h2 id="who-we-are" className="section-title">
+                            A Company Focused on Residential Plot Development
+                        </h2>
                     </Reveal>
 
-                    <div className="order-1 lg:order-2">
-                        <Reveal>
-                            <p className="eyebrow mb-3">Who We Are</p>
-                            <h2 id="who-we-are" className="section-title mb-6">
-                                A Company Focused on Residential Plot Development
-                            </h2>
-                        </Reveal>
-
+                    <div>
                         <Reveal delay={90}>
                             <div className="flex flex-col gap-5 text-[15px] leading-[1.8] text-brand-muted sm:text-base">
                                 <p>
