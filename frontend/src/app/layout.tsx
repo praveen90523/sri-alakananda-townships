@@ -34,10 +34,18 @@ export const metadata: Metadata = {
        src/lib/metadata.ts), and a default would be emitted alongside the
        404 page's noindex. */
     icons: {
-        icon: { url: "/favicon.svg", type: "image/svg+xml" },
+        /* The official crest, cropped to its edges and downscaled (see
+           src/components/Logo.tsx). It replaces favicon.svg, a compass
+           mark carried over from the Vite build that was never the
+           company's logo — and is what browser tabs and Google's
+           result favicon showed. 48px and 192px because Google wants
+           a multiple of 48px; browsers pick the nearest size. */
+        icon: [
+            { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
+            { url: "/favicon-192.png", sizes: "192x192", type: "image/png" },
+        ],
         /* Home-screen icon on iOS/iPadOS — a 180×180 downscale of the
-           official logo. The tab favicon stays the vector compass mark:
-           legible at 16px, which a 180×180 raster of the crest is not. */
+           official logo. */
         apple: "/apple-touch-icon.png",
     },
 };
