@@ -16,10 +16,10 @@
    is unchanged.
    ============================================================ */
 
-const BASE_URL: string = process.env.NEXT_PUBLIC_API_URL || "";
+const BASE_URL: string = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 /** Origin for server-side fetches. Never import this into a client component. */
 export const serverApiUrl = (): string =>
-    process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "";
+    process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 export default BASE_URL;
