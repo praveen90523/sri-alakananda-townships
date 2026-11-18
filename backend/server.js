@@ -1,4 +1,5 @@
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 const express = require("express");
 const mysql = require("mysql2");
@@ -6,7 +7,6 @@ const cors = require("cors");
 const multer = require("multer");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
-const path = require("path");
 const fs = require("fs");
 const axios = require("axios");
 const FormData = require("form-data");
@@ -21,6 +21,9 @@ const allowedOrigins = [
   "http://localhost:5173",
   "http://127.0.0.1:5173",
   "http://localhost:3000",
+  "http://127.0.0.1:3000",
+  "https://www.srialakanandatownships.in",
+  "https://srialakanandatownships.in",
   "https://www.srialakanandatownship.in",
   "https://srialakanandatownship.in",
   process.env.FRONTEND_URL,
@@ -48,6 +51,7 @@ app.use("/uploads", express.static(path.join(__dirname, "public/uploads")));
 // ================= DB CONNECTION =================
 const db = mysql.createPool({
   host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT) || 3306,
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
@@ -57,7 +61,7 @@ const db = mysql.createPool({
 });
 
 db.query("SELECT 1", (err) => {
-  if (err) console.log("❌ DB ERROR:", err);
+  if (err) console.error("❌ DB ERROR:", err.message || "Connection failed");
   else console.log("✅ DB Connected Stable");
 });
 
@@ -398,17 +402,11 @@ app.post("/api/blogs", verifyToken, upload.single("image"), async (req, res) => 
         new Date(),
       ],
       (err) => {
-        // if (err) {
-        //   console.error("DB error creating blog:", err);
-        //   return res.status(500).json({ success: false, message: "Failed to create blog" });
-        // }
         if (err) {
-          console.error("DB error creating blog:", err);
-
+          console.error("DB error creating blog:", err.message || "Query failed");
           return res.status(500).json({
             success: false,
-            error: err.message,
-            sqlError: err,
+            message: "Failed to create blog",
           });
         }
         res.json({ success: true, message: "Blog created" });
@@ -584,8 +582,8 @@ const escapeHtml = (str) =>
 // ================= SITE IDENTITY =================
 // Mirrors the constants in frontend/src/data/site.js. Kept here too
 // because this backend renders its own HTML (the OG share redirect
-// page below) independently of the React app.
-const SITE_URL = "https://www.srialakanandatownship.in";
+// page below) independently of the React app. Reads from FRONTEND_URL.
+const SITE_URL = process.env.FRONTEND_URL || "https://www.srialakanandatownships.in";
 const SITE_NAME = "Sri Alakananda Townships";
 const DEFAULT_SHARE_IMAGE = `${SITE_URL}/images/sri-alakananda-township-social-card.png`;
 

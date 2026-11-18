@@ -1,0 +1,21 @@
+# ============================================================
+# Sri Alakananda Townships — Backend Environment Configuration Template
+# Copy these values into Hostinger Node.js Application settings
+# DO NOT COMMIT REAL PASSWORDS TO GITHUB
+# ============================================================
+
+PORT=5000
+NODE_ENV=production
+
+# Database Connection (Hostinger MySQL)
+DB_HOST=srv788.hstgr.io
+DB_PORT=3306
+DB_USER=u394319514_alakananda
+DB_PASSWORD=YOUR_HOSTINGER_DATABASE_PASSWORD
+DB_NAME=u394319514_alakananda
+
+# JWT Secret for Admin Session Signing
+JWT_SECRET=YOUR_SECURE_JWT_SECRET
+
+# Frontend URL for CORS Allow-List
+FRONTEND_URL=https://www.srialakanandatownships.in
