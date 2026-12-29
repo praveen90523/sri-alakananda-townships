@@ -606,7 +606,7 @@ const About = () => (
                         const name = override?.name ?? group.name;
                         return (
                         <Reveal as="li" key={group.slug} delay={index * 90} className="h-full">
-                            <div className="card-premium p-6 sm:p-7">
+                            <div className="border-t border-brand-gold py-6">
                                 <div className="flex items-center gap-3">
                                     <span className="icon-tile h-11 w-11">
                                         <MapPinned size={19} strokeWidth={1.5} aria-hidden="true" />
@@ -876,7 +876,7 @@ const About = () => (
                             {DETAIL_ITEMS.map(({ icon: Icon, label }) => (
                                 <li
                                     key={label}
-                                    className="flex items-center gap-3 rounded-card border border-brand-border bg-brand-canvas px-4 py-3.5"
+                                    className="flex items-center gap-3 border-b border-brand-border py-3.5"
                                 >
                                     <Icon
                                         size={16}
@@ -930,7 +930,7 @@ const About = () => (
                         ].map((line) => (
                             <li
                                 key={line}
-                                className="rounded-card border border-white/10 bg-white/[0.05] p-5 font-serif text-[16px] font-semibold leading-snug text-white"
+                                className="border-t border-white/30 py-5 font-serif text-[16px] font-semibold leading-snug text-white"
                             >
                                 {line}
                             </li>

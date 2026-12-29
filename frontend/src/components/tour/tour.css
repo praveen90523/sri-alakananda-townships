@@ -1,0 +1,376 @@
+.journey {
+  position: relative;
+  background: #102b21;
+}
+.travel {
+  height: 340svh;
+}
+.vista {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 530px;
+  overflow: hidden;
+  isolation: isolate;
+  color: white;
+  background:
+    radial-gradient(ellipse at 82% 20%, #a17e45, transparent 58%), #1c4334;
+  font:
+    500 14px/1.5 var(--font-inter),
+    sans-serif;
+}
+.vista.wide {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+}
+.world,
+.vista:not(.manual):after,
+.plan {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  transition: opacity 0.8s;
+}
+.vista:not(.manual) .world {
+  pointer-events: none;
+}
+.vista:not(.manual):after {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(6, 26, 19, 0.91),
+      rgba(6, 26, 19, 0.54) 42%,
+      transparent 86%
+    ),
+    linear-gradient(0deg, #071f19b8, transparent 38%);
+}
+.intro,
+.caption {
+  position: absolute;
+  top: 45%;
+  left: 6%;
+  width: 88%;
+  transform: translateY(-50%);
+}
+.intro h2,
+.vista h2 {
+  font:
+    500 clamp(3rem, 6.3vw, 7rem)/0.94 var(--font-playfair),
+    serif;
+  letter-spacing: -0.035em;
+  color: white;
+  margin: 20px 0;
+}
+.intro em {
+  font-style: normal;
+  color: #f2d9a6;
+}
+.intro p:not(.kicker) {
+  max-width: 34rem;
+  font-size: clamp(14px, 1.2vw, 19px);
+  line-height: 1.7;
+}
+.kicker,
+.vista small {
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  color: #f3dcae;
+}
+.kicker:before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 42px;
+  border-top: 1px solid;
+  margin-right: 16px;
+}
+.actions,
+.topline,
+.dock,
+.lights,
+.footnote,
+.footnote a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.actions {
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.vista button,
+.vista select,
+.actions a,
+.dock a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #ffffff69;
+  border-radius: 40px;
+  padding: 0 19px;
+  min-height: 46px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  background: #102b2199;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.vista button:hover,
+.vista a:hover,
+.vista button[aria-pressed="true"],
+.vista .gold {
+  background: #e7cf9d;
+  color: #102b21;
+  border-color: #e7cf9d;
+}
+.vista .gold:hover {
+  background: white;
+}
+.lights,
+.dock,
+.topline,
+.vista aside,
+.vista dialog {
+  background: #102b21ed;
+  box-shadow: 0 6px 32px #081b1930;
+  border: 1px solid #ffffff33;
+  color: white;
+  border-radius: 24px;
+  padding: 5px;
+}
+.lights {
+  position: absolute;
+  right: 6%;
+  top: 10%;
+  gap: 2px;
+}
+.lights button,
+.topline button,
+.dock button:not(.gold) {
+  padding: 0;
+  width: 42px;
+  min-height: 42px;
+  border: 0;
+  background-color: transparent;
+}
+.lights button[aria-pressed="true"],
+.lights button:hover,
+.topline button:hover,
+.dock button:not(.gold):hover {
+  background: #e7cf9d;
+}
+.footnote {
+  position: absolute;
+  bottom: 6%;
+  left: 6%;
+  width: 86%;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.footnote a {
+  padding: 9px;
+  border-radius: 24px;
+  flex-shrink: 0;
+}
+.topline,
+.dock {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 94%;
+  width: max-content;
+  font-size: 12px;
+  gap: 4px;
+}
+.topline {
+  top: 14px;
+  padding-left: 18px;
+  width: max-content;
+}
+.topline span {
+  flex: 1;
+}
+.dock {
+  bottom: 70px;
+  overflow-x: auto;
+}
+.dock > * {
+  flex: none;
+}
+.dock a,
+.dock button,
+.dock select {
+  border: 0;
+  padding: 0 11px;
+  background: #1c4334;
+  min-height: 42px;
+  font-size: 12px;
+}
+.manual .lights {
+  top: 86px;
+  right: 3%;
+}
+.vista aside {
+  position: absolute;
+  top: 15%;
+  left: 3%;
+  padding: 21px;
+  width: min(310px, 94%);
+  max-height: 58%;
+  overflow: auto;
+  font-size: 13px;
+}
+.vista aside h2,
+.vista dialog h2 {
+  font-size: 34px;
+  margin: 10px 0;
+}
+.vista aside p,
+.vista dialog p {
+  margin: 10px 0;
+}
+.vista aside .actions {
+  margin: 12px 0;
+  gap: 4px;
+}
+.vista aside button,
+.vista dialog button {
+  padding: 0 10px;
+  min-height: 38px;
+  font-size: 12px;
+}
+.vista dialog {
+  margin: auto;
+  padding: 24px;
+  width: min(430px, 95vw);
+  max-height: 88dvh;
+  overflow: auto;
+}
+.vista dialog::backdrop {
+  background: #051d18ae;
+}
+.vista input {
+  display: block;
+  width: 100%;
+  color: #102b21;
+  border-radius: 6px;
+  padding: 8px;
+  margin: 4px 0 10px;
+}
+.vista [role="alert"] {
+  color: #ffdfac;
+}
+.plan {
+  background: #173a32;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+}
+.plan > div {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: clamp(2px, 0.5vw, 9px);
+  width: min(96%, 78svh);
+}
+.plan button {
+  min-height: 5svh;
+  border-radius: 2px;
+  padding: 0;
+  background: #38604e;
+}
+@media (max-width: 750px) {
+  .intro {
+    top: 45%;
+  }
+  .intro h2 {
+    font-size: clamp(39px, 10vw, 66px);
+  }
+  .kicker {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+  .kicker:before {
+    display: none;
+  }
+  .vista:not(.manual):after {
+    background: linear-gradient(0deg, #071f19fa, #071f19a6 62%, #071f1940);
+  }
+  .lights {
+    top: 12px;
+  }
+  .actions {
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .actions a,
+  .actions button {
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .footnote {
+    bottom: 68px;
+    font-size: 10px;
+    flex-direction: column;
+    align-items: start;
+    gap: 0;
+  }
+  .topline {
+    width: 96%;
+    font-size: 10px;
+  }
+  .vista aside {
+    top: auto;
+    bottom: 132px;
+    max-height: 47%;
+    padding: 14px;
+  }
+  .dock {
+    justify-content: start;
+  }
+  .caption h2 {
+    font-size: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world {
+    transition: none;
+  }
+}
+
+.vista:not(.manual) .footnote {
+  bottom: 108px;
+}
+@media (max-width: 639px) {
+  .vista:not(.manual) .footnote {
+    bottom: 132px;
+    gap: 3px;
+  }
+  .vista:not(.manual) .intro {
+    top: 41%;
+  }
+  .vista:not(.manual) {
+    min-height: 715px;
+  }
+  .vista:not(.manual) .footnote span {
+    max-width: 260px;
+  }
+}
+@media (max-height: 720px) and (min-width: 640px) {
+  .vista:not(.manual) .intro {
+    top: 40%;
+  }
+  .intro h2 {
+    font-size: clamp(40px, 8vh, 64px);
+  }
+}
+.vista:not(.manual) .footnote span {
+  text-shadow: 0 1px 4px #102b21;
+}

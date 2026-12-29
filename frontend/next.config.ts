@@ -41,6 +41,7 @@ const ALIAS_REDIRECTS: [string, string][] = [
 ];
 
 const nextConfig: NextConfig = {
+    turbopack: { root: process.cwd() },
     /* Every remote host a next/image can point at. The project photos,
        heroes and district cards are on Cloudinary; video stills come
        from YouTube. A new host pasted into src/data/media.ts must be

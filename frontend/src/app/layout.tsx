@@ -76,7 +76,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                         action bar so the last row of the footer is never
                         sitting underneath it. The utility is a no-op from
                         `sm` up, where the bar is not rendered. */}
-                    <div className="pb-action-bar flex min-h-screen w-full max-w-full overflow-x-hidden flex-col bg-brand-canvas">
+                    <div className="pb-action-bar flex min-h-screen w-full max-w-full overflow-x-clip flex-col bg-brand-canvas">
                         <ScrollToTop />
                         {/* Each page renders its own <main>, so this wrapper stays a div. */}
                         <a

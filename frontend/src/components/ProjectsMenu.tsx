@@ -128,7 +128,7 @@ export const ProjectsMegaMenu = () => {
                     : "border-transparent text-brand-navy hover:border-brand-gold/60"
                     }`}
             >
-                PROJECTS
+                Projects
                 <ChevronDown
                     size={14}
                     aria-hidden="true"
@@ -293,7 +293,7 @@ export const ProjectsAccordion = ({ onNavigate }: { onNavigate?: () => void }) =
                     className={`flex min-h-[44px] flex-1 items-center text-[15px] font-medium transition-colors ${active ? "font-semibold text-brand-navy" : "text-brand-navy"
                         }`}
                 >
-                    PROJECTS
+                    Projects
                 </NavLink>
                 <button
                     type="button"

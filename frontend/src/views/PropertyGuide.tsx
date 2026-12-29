@@ -137,11 +137,11 @@ const PropertyGuide = () => {
                                     <Reveal key={guide.id}>
                                         <article
                                             id={guide.id}
-                                            className="rounded-panel border border-brand-border bg-brand-canvas p-5 sm:p-8 shadow-soft"
+                                            className="border-t border-brand-border py-7"
                                         >
                                             <div className="flex flex-col gap-3 sm:flex-row sm:items-center justify-between">
                                                 <div className="flex items-center gap-3.5">
-                                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-card bg-brand-navy text-white shadow-soft">
+                                                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-navy text-white">
                                                         <Icon size={20} aria-hidden="true" />
                                                     </div>
                                                     <div>

@@ -74,7 +74,7 @@ const FloatingWhatsApp = () => {
     return (
         <div
             ref={containerRef}
-            className="fixed bottom-4 right-4 z-50 flex flex-col items-end sm:bottom-5 sm:right-5"
+            className="fixed bottom-5 right-5 z-50 hidden sm:flex flex-col items-end"
         >
             {/* Pop-up Social Speed-Dial List */}
             <div

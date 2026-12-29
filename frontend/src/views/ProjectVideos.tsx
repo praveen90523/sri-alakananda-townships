@@ -89,6 +89,8 @@ interface VideoCardProps {
 }
 
 const VideoCard = ({ video, isTarget, onPlay }: VideoCardProps) => {
+    const [failed,fail]=useState(false);
+    const photo=PROJECT_BY_SLUG.get(video.slug)?.image;
     const cardRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
@@ -115,7 +117,7 @@ const VideoCard = ({ video, isTarget, onPlay }: VideoCardProps) => {
             >
                 <span className="block aspect-video bg-brand-tint">
                     <Image
-                        src={youtubeThumbnail(video.youtubeId, "hq")}
+                        onError={()=>fail(true)} src={failed && photo ? photo : youtubeThumbnail(video.youtubeId, "hq")}
                         alt={`${video.title} at ${video.location} — project video thumbnail`}
                         width={480}
                         height={360}

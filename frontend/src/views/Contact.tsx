@@ -136,7 +136,7 @@ const Contact = () => {
                 <div className="container-narrow section-pad grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
                     {/* ---- Send us a message ---- */}
                     <Reveal>
-                        <div className="panel h-full p-6 sm:p-8">
+                        <div className="h-full border-t border-brand-border py-6 sm:py-8">
                             {/* h1, not h2: this is the page's only heading of
                                 rank since the hero banner was removed. The
                                 class is unchanged, so it renders identically. */}

@@ -94,9 +94,9 @@ const Locations = () => (
                             <Link
                                 href={`/locations/${group.slug}`}
                                 aria-label={`Residential plots in ${group.name} district — ${group.count} developments`}
-                                className="card-premium group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2"
+                                className="card-premium group flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2"
                             >
-                                <div className="relative frame-3x2 overflow-hidden">
+                                <div className="relative aspect-[16/10] overflow-hidden">
                                     {/* Borrowed from the district's first project,
                                         so it is null while that project has no
                                         photograph. The branded canvas stands in —

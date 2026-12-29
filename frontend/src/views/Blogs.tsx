@@ -95,7 +95,7 @@ export default function Blogs({ blogs, loadFailed = false }: BlogsProps) {
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 sm:px-5 py-2 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-300 ${
+                    className={`px-4 sm:px-5 py-2 rounded-control font-semibold text-xs sm:text-sm transition-all duration-300 ${
                       selectedCategory === cat
                         ? "bg-brand-navy text-white shadow-md scale-105"
                         : "bg-brand-canvas text-brand-navy hover:bg-brand-navy/10"
@@ -109,7 +109,7 @@ export default function Blogs({ blogs, loadFailed = false }: BlogsProps) {
           )}
 
           {filteredBlogs.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-20 text-center">
+            <div className="flex flex-col items-center justify-center py-10 text-center">
               <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-canvas text-brand-muted">
                 <Tag size={28} />
               </div>

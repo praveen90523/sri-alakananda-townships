@@ -31,7 +31,7 @@ import EnquiryForm from "./EnquiryForm";
 import Faq from "./Faq";
 import HeroCanvas from "./HeroCanvas";
 import MapEmbed from "./MapEmbed";
-import MediaPlaceholder from "./MediaPlaceholder";
+
 import ProjectCard from "./ProjectCard";
 import ProjectImage from "./ProjectImage";
 import Reveal from "./Reveal";
@@ -199,22 +199,7 @@ const MasterPlan = ({ project }: { project: Project }) => {
                                 </span>
                             </button>
                         ) : (
-                            <MediaPlaceholder
-                                label="Master Plan"
-                                /* The real image's alt is already written in
-                                   media.ts — reuse it so the accessible name
-                                   is the descriptive one either way. */
-                                ariaLabel={plan.alt}
-                                /* Buyer-facing, not an internal asset spec:
-                                   this frame is what a visitor sees, and the
-                                   previous note read as a production to-do
-                                   ("2000px wide or larger"). It also names
-                                   only the one thing that is true while the
-                                   slot is empty — the sanctioned copy exists,
-                                   it is simply not published here. Nothing
-                                   generated or reconstructed may fill it. */
-                                note="Sanctioned layout plan available on request or at a site visit."
-                            />
+                            <Link href="/contact#site-visit" className="block border-l-2 border-brand-gold bg-brand-canvas p-6 text-brand-navy underline underline-offset-4">Request the sanctioned layout plan or view it during a site visit &#8599;</Link>
                         )}
                         <figcaption className="mt-3 flex items-center gap-2 text-[13px] text-brand-muted">
                             <Tag size={13} aria-hidden="true" className="shrink-0 text-brand-gold" />
@@ -367,39 +352,7 @@ const Gallery = ({ project }: { project: Project }) => {
         };
     }, [activeIndex, close, images.length]);
 
-    /* No photographs at all. For a project whose assets are being
-       managed this is "not supplied yet" and says so; for any other it
-       cannot happen, because the card photograph is always in the list. */
-    if (!images.length) {
-        if (!project.assets.declared) return null;
-
-        return (
-            <Section
-                id="gallery"
-                eyebrow="Gallery"
-                title={`${project.name} in Pictures`}
-                className="mb-14"
-                note="Site photography for this layout is awaited from the developer. We would rather show you nothing than show you a photograph of somewhere else — book a site visit and see it directly."
-            >
-                <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    {[
-                        "Entrance & approach road",
-                        "Internal roads & demarcated plots",
-                        "Park & open spaces",
-                    ].map((label, index) => (
-                        <Reveal as="li" key={label} delay={index * 80}>
-                            <MediaPlaceholder
-                                label={label}
-                                ariaLabel={`${project.name} project development view — ${label.toLowerCase()} at ${project.address}`}
-                                ratio="frame-4x3"
-                                note="Awaiting original project photography"
-                            />
-                        </Reveal>
-                    ))}
-                </ul>
-            </Section>
-        );
-    }
+    if (!images.length) return null;
 
     const featured = (index: number) => images.length >= 3 && index === 0;
 
@@ -650,6 +603,7 @@ const ProjectDetail = ({ city, slug }: ProjectDetailProps) => {
 
                         <Reveal immediate delay={280}>
                             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+                                {project.slug === "sri-lakshmi-narasimha-nagar" && <Link href="/#township" className="btn-on-light btn-lg">Explore conceptual township</Link>}
                                 <a href="#site-visit" className="btn-accent btn-lg w-full sm:w-auto">
                                     <CalendarCheck size={17} aria-hidden="true" />
                                     Book a Site Visit
@@ -975,7 +929,7 @@ const ProjectDetail = ({ city, slug }: ProjectDetailProps) => {
                                     delay={(index % 4) * 60}
                                     className="h-full"
                                 >
-                                    <div className="card group flex h-full flex-col items-center gap-3 p-4 text-center hover:border-brand-navy/20 hover:shadow-card sm:p-5">
+                                    <div className="group flex h-full flex-col items-center gap-3 border-b border-brand-border p-4 text-center sm:p-5">
                                         <span className="icon-tile h-11 w-11">
                                             <Icon size={19} strokeWidth={1.5} aria-hidden="true" />
                                         </span>

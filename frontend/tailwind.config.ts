@@ -6,9 +6,9 @@ import type { Config } from "tailwindcss";
    scale. Nothing outside this file (and src/index.css) is
    allowed to introduce a colour, font or shadow of its own.
 
-   navy  #0D1B4B  primary brand — headers, footer, headings,
+   navy  #102B21  primary brand — headers, footer, headings,
                   primary CTA, dark feature sections.
-   gold  #D4A72C  accent ONLY — eyebrows, active underlines,
+   gold  #C6A66A  accent ONLY — eyebrows, active underlines,
                   hairline rules, small icon highlights.
    green #25D366  WhatsApp, never restyled to brand colours.
    ============================================================ */
@@ -39,20 +39,20 @@ const config: Config = {
           linkedin:  "#0A66C2",
         },
         brand: {
-          navy:         "#0D1B4B", // primary brand navy
-          "navy-hover": "#1B2E70", // slightly lighter navy — primary CTA hover
-          "navy-deep":  "#081235", // deepest navy — footer ground
-          gold:         "#D4A72C", // accent gold
-          "gold-soft":  "#E3C05C", // gold hover / dot
+          navy:         "#102B21", // primary brand navy
+          "navy-hover": "#1C4334", // slightly lighter navy — primary CTA hover
+          "navy-deep":  "#091E17", // deepest navy — footer ground
+          gold:         "#C6A66A", // accent gold
+          "gold-soft":  "#E7CF9D", // gold hover / dot
           "gold-tint":  "#F7F1DF", // faintest gold wash
-          tint:         "#F1F4FA", // very subtle light blue — secondary CTA hover
-          canvas:       "#F8F7F2", // off-white page background
+          tint:         "#EEF2EA", // very subtle light blue — secondary CTA hover
+          canvas:       "#F8F6F0", // off-white page background
           white:        "#FFFFFF",
-          border:       "#E4E8EF", // card & surface border
-          muted:        "#5F7187", // secondary body text
+          border:       "#E7DFD0", // card & surface border
+          muted:        "#485950", // secondary body text
           danger:       "#C0392B", // form validation only — never decorative
           "danger-tint":"#FDF3F2", // faint wash behind an invalid field
-          "on-dark":    "#C7D2E4", // secondary text on navy
+          "on-dark":    "#DBE4DA", // secondary text on navy
         },
       },
       fontFamily: {

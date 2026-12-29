@@ -1,5 +1,7 @@
 # Sri Alakananda Townships — Website
 
+See [Township tour](TOUR.md) for the 3D pilot, setup, asset inventory and browser checks.
+
 Public marketing website for **Sri Alakananda Townships Pvt. Ltd.**, a
 residential plotted-layout developer operating across Visakhapatnam,
 Vizianagaram and Anakapalli districts in Andhra Pradesh.

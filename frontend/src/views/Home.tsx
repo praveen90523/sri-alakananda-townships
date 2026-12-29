@@ -3,8 +3,8 @@ import Link from "next/link";
 import {
     ArrowRight,
     BadgeCheck,
+    Box,
     Building2,
-    CalendarCheck,
     Compass,
     FileSearch,
     FileSignature,
@@ -33,7 +33,6 @@ import {
     COMPANY_STATS,
     FEATURED_PROJECTS,
     LOCATION_GROUPS,
-    SITE_VISIT_PATH,
 } from "../data/projects";
 import {
     MAP_EMBED_URL,
@@ -42,7 +41,9 @@ import {
     SITE_NAME,
 } from "../data/site";
 import { routeSeoFor } from "../data/seo";
-import { HOME_HERO } from "../data/media";
+
+import Cinema from "../components/Cinema";
+import { FeaturedLayout, MasterPlan, PlotExploration, LocationAdvantages } from "../components/FeaturedLayout";
 
 /* ============================================================
    HOME — the page behaves like a salesperson, in order:
@@ -69,7 +70,7 @@ import { HOME_HERO } from "../data/media";
    global system in src/app/globals.css. Nothing here styles itself.
    ============================================================ */
 
-const HERO = HOME_HERO;
+
 
 
 /* ---- Trust strip ----
@@ -220,88 +221,99 @@ const Home = () => {
     return (
         <main className="w-full">
 
-            {/* ============ 1. HERO ============ */}
-            <section className="relative flex min-h-[520px] w-full items-center overflow-hidden sm:min-h-[600px] lg:min-h-[680px]">
-                {/* The photograph that used to sit here showed another
-                    developer's apartment towers — see media.home.hero.
-                    Until a real layout aerial is supplied this is the
-                    branded ground; when one is, the <img> returns and the
-                    section is unchanged around it. */}
-                {HERO.src ? (
-                    <>
-                        <Image
-                            src={HERO.src}
-                            alt={HERO.alt}
-                            width={HERO.width ?? 1600}
-                            height={HERO.height ?? 600}
-                            sizes="100vw"
-                            preload
-                            className="hero-media"
-                        />
-                        {/* Localized scrim behind the copy only — the
-                            photograph itself is left untinted. */}
-                        <div
-                            className="hero-scrim-left pointer-events-none absolute inset-0"
-                            aria-hidden="true"
-                        />
-                    </>
-                ) : (
-                    <HeroCanvas />
-                )}
+            <Cinema opening />
+            {/* ============ 6. ABOUT ============ */}
+            <section id="about" className="scroll-mt-24 bg-brand-canvas lg:scroll-mt-28">
+                <div className="container-x section-pad-lg">
+                    {/* No photograph: the stock image of a planner that sat
+                        here showed no Sri Alakananda site and was removed at
+                        the client's request (Oct 2026). The introduction
+                        takes its column; the pillars sit beside it. */}
+                    <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+                        <Reveal>
+                            <p className="eyebrow mb-3">Who We Are</p>
+                            <h2 className="section-title mb-5">
+                                Approved and Planned
+                                <br className="hidden sm:block" /> Before a Plot Is Sold.
+                            </h2>
+                            <p className="section-lede max-w-xl">
+                                Sri Alakananda Townships develops sanctioned, plotted
+                                communities across the Visakhapatnam region. We handle the
+                                part that decides whether land is worth buying — the
+                                approval, the title, and the infrastructure that goes in
+                                before a single plot is sold.
+                            </p>
+                        </Reveal>
 
-                <div className="container-x relative py-16 sm:py-20 lg:py-24">
-                    <Reveal immediate>
-                        <p className="eyebrow-on-dark mb-5">
-                            Sri Alakananda Townships Pvt. Ltd.
-                        </p>
-                    </Reveal>
-
-                    <Reveal immediate delay={80}>
-                        {/* All white. The gold on this screen is the eyebrow
-                            and the primary CTA — two small things — which is
-                            what makes it read as an accent rather than as the
-                            page's dominant colour. */}
-                        <h1 className="display-1 max-w-3xl">
-                            Build Your Future.
-                            <br />
-                            Invest in the Right Location.
-                        </h1>
-                    </Reveal>
-
-                    <Reveal immediate delay={160}>
-                        <p className="mt-6 max-w-xl text-[15.5px] leading-[1.75] text-white/90 sm:text-[17px]">
-                            Sanctioned, plotted residential layouts across Visakhapatnam,
-                            Vizianagaram and Anakapalli — planned with the roads, drainage
-                            and lighting drawn in before a single plot is sold.
-                        </p>
-                    </Reveal>
-
-                    <Reveal immediate delay={240}>
-                        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-                            <Link href="/projects" className="btn-accent btn-lg w-full sm:w-auto">
-                                Explore Projects
-                                <ArrowRight size={16} aria-hidden="true" />
-                            </Link>
-                            <Link href={SITE_VISIT_PATH} className="btn-on-light btn-lg w-full sm:w-auto">
-                                <CalendarCheck size={16} aria-hidden="true" />
-                                Book a Site Visit
-                            </Link>
+                        <div>
+                            <ul className="flex flex-col gap-5">
+                                {ABOUT_PILLARS.map(({ icon: Icon, title, body }, index) => (
+                                    <Reveal as="li" key={title} delay={index * 90}>
+                                        <div className="group flex gap-4 sm:gap-5">
+                                            <span className="icon-tile">
+                                                <Icon size={21} strokeWidth={1.5} aria-hidden="true" />
+                                            </span>
+                                            <div className="pt-0.5">
+                                                <h3 className="feature-title mb-1.5">{title}</h3>
+                                                <p className="feature-body max-w-lg">{body}</p>
+                                            </div>
+                                        </div>
+                                    </Reveal>
+                                ))}
+                            </ul>
                         </div>
-                    </Reveal>
+                    </div>
 
-                    {/* A quiet factual line rather than a badge row. It says
-                        what this site does that a property portal does not:
-                        it prints the paperwork. */}
-                    <Reveal immediate delay={320}>
-                        <p className="mt-9 flex max-w-xl items-start gap-2.5 border-t border-white/20 pt-5 text-[12.5px] leading-[1.65] text-white/75 sm:text-[13px]">
-                            <ScrollText size={15} className="mt-0.5 shrink-0 text-brand-gold" aria-hidden="true" />
-                            Layout-permission numbers, approving authorities and full survey
-                            schedules are published on every project page — reproduced as
-                            issued, for you to verify.
-                        </p>
-                    </Reveal>
+                    {/* ---- The four steps ---- */}
+                    <div className="mt-12 border-t border-brand-border pt-12 lg:mt-14 lg:pt-14">
+                        <Reveal className="mb-12 max-w-2xl">
+                            <p className="eyebrow mb-3">How It Works</p>
+                            <h3 className="section-title-sm mb-4">
+                                From First Look to Registered Owner
+                            </h3>
+                            <p className="section-lede">
+                                Six steps from first look to registration. You are welcome to bring
+                                your own advocate to any of them.
+                            </p>
+                        </Reveal>
+
+                        <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
+                            {PROCESS_STEPS.map(({ icon: Icon, step, title, body }, index) => (
+                                <Reveal
+                                    as="li"
+                                    key={step}
+                                    delay={(index % 3) * 100}
+                                    className="relative flex flex-col gap-4 lg:pr-6"
+                                >
+                                    {/* Connector only between columns, never
+                                        trailing off the end of a row. */}
+                                    {(index + 1) % 3 !== 0 && index < PROCESS_STEPS.length - 1 && (
+                                        <span
+                                            aria-hidden="true"
+                                            className="absolute right-0 top-6 hidden h-px w-6 bg-brand-border lg:block"
+                                        />
+                                    )}
+                                    <button type="button" className="icon-tile step-tap" aria-label={`Step ${step}: ${title}`}>
+                                        <Icon size={21} strokeWidth={1.5} aria-hidden="true" />
+                                    </button>
+                                    <div>
+                                        <span className="mb-2 block font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-gold">
+                                            Step {step}
+                                        </span>
+                                        <h4 className="feature-title mb-2">{title}</h4>
+                                        <p className="feature-body">{body}</p>
+                                    </div>
+                                </Reveal>
+                            ))}
+                        </ol>
+                    </div>
                 </div>
             </section>
+
+            <FeaturedLayout />
+            <PlotExploration />
+            <MasterPlan />
+            <LocationAdvantages />
 
             {/* ============ 2. TRUST / CREDIBILITY STRIP ============
                 Not badges and not claims — four numbers, each of which is
@@ -311,7 +323,7 @@ const Home = () => {
             <section aria-label="Company scale" className="border-b border-brand-border bg-white">
                 <div className="container-x section-pad-sm">
                     <Reveal variant="fade" className="mb-6 sm:mb-8">
-                        <p className="eyebrow">Our Project Portfolio</p>
+                        <p className="eyebrow">Sri Alakananda Townships Pvt. Ltd.</p>
                     </Reveal>
 
                     <ul className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
@@ -380,6 +392,16 @@ const Home = () => {
             </section>
 
             {/* ============ 4. WHY SRI ALAKANANDA ============ */}
+            <section className="showcase bg-brand-navy text-white">
+              <div className="container-x section-pad grid gap-8 lg:grid-cols-2 items-center">
+              <Link href="/aero-experience" className="overflow-hidden group"><Image src="/images/aero-film.webp" width={1024} height={576} className="w-full transition-transform duration-700 motion-safe:group-hover:scale-105" alt="Illustrative entrance to Aero Connect"/></Link>
+              <div className="lg:pl-12"><p className="eyebrow">Kopperla &middot; Bhogapuram</p><h2 className="section-title !text-white my-5">Aero Connect</h2>
+              <p className="max-w-md text-brand-on-dark">Follow the avenue from the entrance to the plots. Explore the illustrative layout in daylight or after dark.</p>
+              <Link href="/aero-experience" className="btn-accent mt-6" aria-label="Experience Aero Connect in 3D">
+                <Box size={16} aria-hidden="true" /> Experience in 3D
+              </Link>
+              </div></div>
+            </section>
             <section id="why" className="scroll-mt-24 bg-brand-navy lg:scroll-mt-28">
                 <div className="container-x section-pad-lg">
                     <Reveal className="mb-14 max-w-3xl">
@@ -530,95 +552,8 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* ============ 6. ABOUT ============ */}
-            <section id="about" className="scroll-mt-24 bg-brand-canvas lg:scroll-mt-28">
-                <div className="container-x section-pad-lg">
-                    {/* No photograph: the stock image of a planner that sat
-                        here showed no Sri Alakananda site and was removed at
-                        the client's request (Oct 2026). The introduction
-                        takes its column; the pillars sit beside it. */}
-                    <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-                        <Reveal>
-                            <p className="eyebrow mb-3">Who We Are</p>
-                            <h2 className="section-title mb-5">
-                                Approved and Planned
-                                <br className="hidden sm:block" /> Before a Plot Is Sold.
-                            </h2>
-                            <p className="section-lede max-w-xl">
-                                Sri Alakananda Townships develops sanctioned, plotted
-                                communities across the Visakhapatnam region. We handle the
-                                part that decides whether land is worth buying — the
-                                approval, the title, and the infrastructure that goes in
-                                before a single plot is sold.
-                            </p>
-                        </Reveal>
-
-                        <div>
-                            <ul className="flex flex-col gap-5">
-                                {ABOUT_PILLARS.map(({ icon: Icon, title, body }, index) => (
-                                    <Reveal as="li" key={title} delay={index * 90}>
-                                        <div className="group flex gap-4 sm:gap-5">
-                                            <span className="icon-tile">
-                                                <Icon size={21} strokeWidth={1.5} aria-hidden="true" />
-                                            </span>
-                                            <div className="pt-0.5">
-                                                <h3 className="feature-title mb-1.5">{title}</h3>
-                                                <p className="feature-body max-w-lg">{body}</p>
-                                            </div>
-                                        </div>
-                                    </Reveal>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-
-                    {/* ---- The four steps ---- */}
-                    <div className="mt-12 border-t border-brand-border pt-12 lg:mt-14 lg:pt-14">
-                        <Reveal className="mb-12 max-w-2xl">
-                            <p className="eyebrow mb-3">How It Works</p>
-                            <h3 className="section-title-sm mb-4">
-                                From First Look to Registered Owner
-                            </h3>
-                            <p className="section-lede">
-                                Four steps, no surprises in between. You are welcome to bring
-                                your own advocate to any of them.
-                            </p>
-                        </Reveal>
-
-                        <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10">
-                            {PROCESS_STEPS.map(({ icon: Icon, step, title, body }, index) => (
-                                <Reveal
-                                    as="li"
-                                    key={step}
-                                    delay={(index % 3) * 100}
-                                    className="relative flex flex-col gap-4 lg:pr-6"
-                                >
-                                    {/* Connector only between columns, never
-                                        trailing off the end of a row. */}
-                                    {(index + 1) % 3 !== 0 && index < PROCESS_STEPS.length - 1 && (
-                                        <span
-                                            aria-hidden="true"
-                                            className="absolute right-0 top-6 hidden h-px w-6 bg-brand-border lg:block"
-                                        />
-                                    )}
-                                    <span className="icon-tile">
-                                        <Icon size={21} strokeWidth={1.5} aria-hidden="true" />
-                                    </span>
-                                    <div>
-                                        <span className="mb-2 block font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-gold">
-                                            Step {step}
-                                        </span>
-                                        <h4 className="feature-title mb-2">{title}</h4>
-                                        <p className="feature-body">{body}</p>
-                                    </div>
-                                </Reveal>
-                            ))}
-                        </ol>
-                    </div>
-                </div>
-            </section>
-
             {/* ============ 7. WHY INVEST ============ */}
+            <nav aria-label="Project media" className="container-x flex flex-wrap gap-6 py-8 border-y border-brand-border font-serif text-2xl"><Link href="/gallery">Project gallery &#8599;</Link><Link href="/projects/videos">Walkthrough videos &#8599;</Link></nav>
             <section id="invest" className="scroll-mt-24 bg-white lg:scroll-mt-28">
                 <div className="container-x section-pad-lg">
                     {/* No photograph: the stock tree-lined road that filled
@@ -725,6 +660,7 @@ const Home = () => {
             </section>
 
             {/* ============ 11. FINAL CTA ============ */}
+            <Cinema />
             <SiteVisitCta
                 id="site-visit"
                 showExplore

@@ -119,8 +119,18 @@ export const projectPhoto = (url: string): string => sized(url, 800, 600);
  * than stored — a thumbnail URL is a pure function of the video id,
  * so there is nothing here for anyone to keep in sync.
  */
+const localPosters:Record<string,string>={
+  "https://img.youtube.com/vi/9OpS-Mw9PuM/maxresdefault.jpg": "/images/project-media/video-9OpS-Mw9PuM-266499.jpeg.webp",
+  "https://img.youtube.com/vi/o9YBVwnMAF8/maxresdefault.jpg": "/images/project-media/video-o9YBVwnMAF8-23a6fa.jpeg.webp",
+  "https://img.youtube.com/vi/2aGWbhAQzJI/maxresdefault.jpg": "/images/project-media/video-2aGWbhAQzJI-1d14d5.jpeg.webp",
+  "https://img.youtube.com/vi/9OpS-Mw9PuM/hqdefault.jpg": "/images/project-media/hqdefault-2ce302.jpeg.webp",
+  "https://img.youtube.com/vi/o9YBVwnMAF8/hqdefault.jpg": "/images/project-media/hqdefault-fb64bc.jpeg.webp",
+  "https://img.youtube.com/vi/fFyYWc3L-Kw/maxresdefault.jpg": "/images/project-media/video-fFyYWc3L-Kw-d96c0b.jpeg.webp",
+  "https://img.youtube.com/vi/fFyYWc3L-Kw/hqdefault.jpg": "/images/project-media/hqdefault-912cf0.jpeg.webp",
+  "https://img.youtube.com/vi/2aGWbhAQzJI/hqdefault.jpg": "/images/project-media/hqdefault-332054.jpeg.webp"
+};
 export const youtubeThumbnail = (videoId: string, size: "maxres" | "hq" | "mq" | "sd" = "maxres"): string =>
-  `https://img.youtube.com/vi/${videoId}/${size}default.jpg`;
+  localPosters[`https://img.youtube.com/vi/${videoId}/${size}default.jpg`] ?? `https://img.youtube.com/vi/${videoId}/${size}default.jpg`;
 
 /* ============================================================
    2. PHOTOS — reusable photos, as full URLs
@@ -246,7 +256,7 @@ const BHADRADRI_PHOTO: ImageAsset = {
    Replace with genuine client photography of the layout when supplied,
    and rewrite the alt text to describe the real frame at that point. */
 const SRI_LAKSHMI_NARASIMHA_NAGAR_PHOTO =
-  "https://res.cloudinary.com/japv6luu/image/upload/v1788774065/ChatGPT_Image_Sep_7_2026_03_10_48_PM.png";
+  "/images/project-media/banner-dbc5da6-dbc5da.png.webp";
 
 /** The shape of the media table below — every slot a page reads. */
 interface MediaTable {
@@ -293,7 +303,7 @@ export const media: MediaTable = {
 
          When genuine client photography of a layout arrives, paste the
          URL here and rewrite the alt to describe the real frame. */
-      src: "https://res.cloudinary.com/japv6luu/image/upload/v1788758920/ChatGPT_Image_Sep_7_2026_10_54_22_AM.png",
+      src: "/images/project-media/banner-2492dc7-2492dc.png.webp",
       alt: "Illustrative aerial visual of a planned residential development",
       width: 1600,
       height: 600,
@@ -444,16 +454,16 @@ export const media: MediaTable = {
      as before: no stock, no AI fill-in, ever, without that kind of
      explicit sign-off from the client. */
   projectPhotos: {
-    "highway-city": "https://res.cloudinary.com/dt0akcgqn/image/upload/v1787201674/ambala-kotputli-corridor1_v37gfc.jpg",
-    "aero-connect": "https://res.cloudinary.com/dt0akcgqn/image/upload/v1788841836/f7f883e1-6d72-4fed-9a4a-19a8ff0297c6_p8trip.png",
-    "ramabhanam": "https://res.cloudinary.com/dt0akcgqn/image/upload/v1788843397/e532bf9c-7767-4017-b318-176fc9ef26e8_dikwfs.png",
-    "vrindhavan-layout": "https://res.cloudinary.com/dt0akcgqn/image/upload/v1788842328/083881a1-f88a-4b61-a042-f8c438c75adf_caebgj.png",
-    "bhadradri-ind-house": "https://res.cloudinary.com/dt0akcgqn/image/upload/v1788861854/762a7396-8f0d-4c69-ae8b-bdd954e07128_folt6s.png",
-    "sai-vijaya": "https://res.cloudinary.com/dt0akcgqn/image/upload/v1788843929/e47591f7-a726-4db8-9593-266a5fa66265_dsuiag.png",
+    "highway-city": "/images/project-media/highway-city-a82058.jpeg.webp",
+    "aero-connect": "/images/project-media/aero-connect-403431.png.webp",
+    "ramabhanam": "/images/project-media/ramabhanam-26b29b.png.webp",
+    "vrindhavan-layout": "/images/project-media/vrindhavan-layout-022c99.png.webp",
+    "bhadradri-ind-house": "/images/project-media/bhadradri-ind-house-495a98.png.webp",
+    "sai-vijaya": "/images/project-media/sai-vijaya-85c26e.png.webp",
     "sri-lakshmi-narasimha-nagar": SRI_LAKSHMI_NARASIMHA_NAGAR_PHOTO,
-    "royal-resorts": "https://res.cloudinary.com/dt0akcgqn/image/upload/v1788842142/2ebaf036-0fb1-4a04-bef5-1ac7aff45f4a_cldn4p.png",
-    "sri-sai-nivas": "https://res.cloudinary.com/dt0akcgqn/image/upload/v1788845588/411bccb4-1132-4921-a247-9c7e8262a0a1_gtlekd.png",
-    "sri-shanti-nivas": "https://res.cloudinary.com/dt0akcgqn/image/upload/v1788845779/2c05d7bc-cdd6-485e-82fe-d28932f73f72_q8q3ke.png",
+    "royal-resorts": "/images/project-media/royal-resorts-cbd542.png.webp",
+    "sri-sai-nivas": "/images/project-media/sri-sai-nivas-e06590.png.webp",
+    "sri-shanti-nivas": "/images/project-media/sri-shanti-nivas-e8d833.png.webp",
   },
 
   /* ---------------- Project documentary assets ----------------
@@ -560,7 +570,7 @@ export const media: MediaTable = {
            client belongs here. Until then the section renders the
            awaiting-asset frame, which says the plan is available on
            request or at a site visit. */
-        src: "https://res.cloudinary.com/dt0akcgqn/image/upload/v1788851809/3813bf29-4a76-4c36-a4ef-159c47380e1a_hchgup.png",
+        src: "/images/project-media/narava-layout-reference-unverified-a44fa8.png.webp",
         alt: "Sri Lakshmi Narasimha Nagar layout plan in Narava — plots 1 to 69, 30 ft and 40 ft internal roads, the 12 m existing road, park and open spaces, and the utility area",
       },
       /* Site photography for the gallery. Empty is a state, not an

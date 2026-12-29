@@ -32,7 +32,7 @@ const lastModified = new Date().toISOString().slice(0, 10);
 export default function sitemap(): MetadataRoute.Sitemap {
     const seen = new Set<string>();
 
-    return INDEXABLE_ROUTES.flatMap((route) => {
+    return [...INDEXABLE_ROUTES, {path:"/gallery",changefreq:"monthly" as const, priority:0.6}].flatMap((route) => {
         const url = absoluteUrl(route.path);
         if (seen.has(url)) return [];
         seen.add(url);

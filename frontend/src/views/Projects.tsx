@@ -82,7 +82,7 @@ const FILTERS: FilterDefinition[] = [
     },
     {
         id: "cardStatus",
-        label: "All Status",
+        label: "All project statuses",
         options: uniqueValues("cardStatus").map((value) => ({ value, label: value })),
     },
     {
@@ -107,7 +107,7 @@ const ProjectSection = ({ categoryKey, projects }: { categoryKey: SectionKey; pr
         <section
             id={categoryKey}
             ref={ref}
-            className={`section-pad border-b border-brand-border last:border-b-0 ${tinted ? "bg-brand-canvas" : "bg-white"}`}
+            className={`py-12 lg:py-16 border-b border-brand-border last:border-b-0 ${tinted ? "bg-brand-canvas" : "bg-white"}`}
         >
             <div className="container-x">
                 {/* Section Header */}
@@ -360,7 +360,7 @@ const Projects = () => {
             </div>
 
             {/* ============ CATEGORY TABS & FILTERS BAR ============ */}
-            <section className="sticky top-0 z-30 border-b border-brand-border bg-white/95 backdrop-blur-md">
+            <section className="lg:sticky lg:top-20 z-30 border-b border-brand-border bg-white/95 backdrop-blur-md">
                 <div className="container-x py-4">
                     {/* Category Nav Tabs */}
                     <div className="no-scrollbar flex items-center gap-1 overflow-x-auto border-b border-brand-border pb-2 pt-1 sm:gap-2">

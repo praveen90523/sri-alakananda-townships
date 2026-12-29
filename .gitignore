@@ -69,3 +69,9 @@ coverage/
 *.bak
 *.orig
 *.rej
+
+# Local architectural render intermediates
+/optix7cache.db*
+/model-source/frames/
+/model-source/final/
+/model-source/Showroom.blend1

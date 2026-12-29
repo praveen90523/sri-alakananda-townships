@@ -1,0 +1,520 @@
+.aero {
+  --bar: 114px;
+  color: #fff;
+  background: #102b21;
+  position: relative;
+}
+.aero.film {
+  height: 680svh;
+}
+.aero-stage {
+  position: sticky;
+  top: var(--bar);
+  height: calc(100svh - var(--bar));
+  min-height: 420px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.aero-image,
+.aero-world,
+.aero-shade {
+  position: absolute;
+  inset: 0;
+}
+.aero-image {
+  background: url(/images/aero-preview.webp) center/cover;
+}
+.aero-world {
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.manual .aero-world {
+  pointer-events: auto;
+}
+.aero-shade {
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #071d17df, transparent 66%),
+    linear-gradient(0deg, #081912af, transparent 23%);
+}
+.manual .aero-shade {
+  background: linear-gradient(0deg, #081912ad, transparent 13%);
+}
+.aero-copy {
+  position: absolute;
+  left: 6vw;
+  bottom: 19%;
+  max-width: min(600px, 88%);
+  animation: aero-in 0.65s ease both;
+}
+.aero-label,
+.aero-bottom span {
+  color: #efd49c;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+.aero-copy h1 {
+  font-size: clamp(48px, 7.2vw, 110px);
+  line-height: 0.96;
+  color: white;
+  letter-spacing: -0.045em;
+  margin: 18px 0;
+  font-weight: 500;
+}
+.aero-copy p {
+  max-width: 36ch;
+}
+.aero-actions,
+.aero-tools,
+.aero-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.aero-actions {
+  margin-top: 26px;
+}
+.aero-actions :is(a, button),
+.aero-tools :is(button, select) {
+  border-radius: 5px;
+  border: 1px solid #ffffff87;
+  background: #102b21cf;
+  padding: 0 15px;
+  font:
+    600 13px var(--font-inter),
+    sans-serif;
+  color: white;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.aero-actions > :first-child,
+.aero-tools button:hover,
+.aero-actions a:hover {
+  background: #edd29b;
+  color: #102b21;
+  border-color: transparent;
+}
+.aero-tools,
+.aero-panel,
+.aero-bottom {
+  position: absolute;
+  left: 6vw;
+  right: 6vw;
+}
+.aero-tools {
+  top: 4%;
+  justify-content: center;
+}
+.aero-panel {
+  right: auto;
+  bottom: 14%;
+  background: #102b21;
+  padding: 16px 24px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+.aero-panel button {
+  float: right;
+  margin-left: 30px;
+  font-size: 22px;
+}
+.aero-panel a {
+  display: block;
+  color: #efd49c;
+  padding-top: 12px;
+}
+.aero-bottom {
+  bottom: 4%;
+  justify-content: space-between;
+  right: 10vw;
+  font-size: 14px;
+  pointer-events: none;
+}
+@keyframes aero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (max-width: 767px) {
+  .aero {
+    --bar: 72px;
+  }
+  .aero-stage {
+    height: calc(100svh - var(--bar) - 64px);
+  }
+  .aero-shade {
+    background: linear-gradient(0deg, #081912fa, transparent 85%);
+  }
+  .aero-copy {
+    bottom: 15%;
+    font-size: 14px;
+  }
+  .aero-copy h1 {
+    margin: 9px 0;
+  }
+  .aero-actions {
+    margin-top: 12px;
+    gap: 6px;
+  }
+  .aero-actions :is(a, button),
+  .aero-tools :is(button, select) {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .aero-tools {
+    gap: 5px;
+    left: 2%;
+    right: 2%;
+  }
+  .aero-bottom {
+    bottom: 2%;
+    font-size: 12px;
+    gap: 3px;
+  }
+  .aero-bottom span {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aero-copy {
+    animation: none;
+  }
+  .aero-world {
+    transition: none;
+  }
+}
+.aero-panel strong {
+  display: block;
+  color: white;
+}
+.aero-panel {
+  color: white;
+}
+.aero-panel a {
+  min-height: 42px;
+}
+.aero-tools option {
+  background: #102b21;
+}
+
+.aero-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.aero-label:before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+}
+.aero-copy {
+  bottom: 18%;
+  max-width: min(660px, 86%);
+}
+.aero-copy h1 {
+  font-size: clamp(52px, 7.35vw, 116px);
+  text-wrap: balance;
+}
+.aero-copy p:not(.aero-label) {
+  line-height: 1.65;
+  text-shadow: 0 1px 5px #0006;
+}
+.aero-actions :is(a, button),
+.aero-tools :is(button, select) {
+  cursor: pointer;
+  border-radius: 2px;
+  transition:
+    background 0.25s,
+    color 0.25s;
+  border-color: #fff7;
+}
+.aero-actions :is(a, button) {
+  padding: 0 21px;
+  min-height: 49px;
+}
+.aero-actions :is(a, button):hover {
+  color: #102b21;
+  background: #fff;
+}
+.aero-actions :disabled {
+  cursor: wait;
+}
+.aero-panel {
+  max-width: min(300px, 88%);
+  border-top: 2px solid #edd29b;
+}
+.aero-panel p {
+  margin: 6px 0;
+  font-size: 12px;
+}
+.chapters {
+  position: absolute;
+  right: 2.4%;
+  top: 48%;
+  transform: translateY(-50%);
+  display: grid;
+}
+.chapters button {
+  height: 36px;
+  width: 46px;
+  display: grid;
+  justify-items: end;
+  align-items: center;
+  padding: 6px;
+}
+.chapters span {
+  width: 13px;
+  height: 2px;
+  background: #fffd;
+  box-shadow: 0 1px 4px #0007;
+  transition: width 0.25s;
+}
+.chapters :is([aria-current], :hover) span {
+  background: #ffdc91;
+  width: 33px;
+}
+.aero-cinema {
+  margin: auto;
+  width: min(95vw, 1050px, 143vh);
+  background: #102b21;
+  color: white;
+}
+.aero-cinema::backdrop {
+  background: #04140ff2;
+}
+.aero-cinema > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  padding: 0 18px;
+}
+.aero-cinema button {
+  padding: 16px;
+}
+.aero-cinema video {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.loading-scene {
+  position: absolute;
+  top: 6%;
+  left: 6%;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+@media (min-width: 768px) {
+  .aero {
+    --bar: 124px;
+  }
+  .aero-shade {
+    background:
+      linear-gradient(90deg, #061e18ec, #08191268 35%, transparent 66%),
+      linear-gradient(0deg, #071d17cc, transparent 29%);
+  }
+}
+@media (max-width: 767px) {
+  .aero-copy {
+    bottom: 14%;
+    max-width: 92%;
+  }
+  .aero-copy h1 {
+    font-size: clamp(40px, 12vw, 62px);
+  }
+  .aero-actions :is(a, button) {
+    font-size: 11px;
+    min-height: 44px;
+    padding: 0 8px;
+  }
+  .aero-actions {
+    gap: 4px;
+  }
+  .chapters {
+    top: 3%;
+    right: 5%;
+    left: 5%;
+    display: flex;
+    transform: none;
+  }
+  .chapters button {
+    width: 11%;
+    justify-items: center;
+    padding: 3px;
+  }
+  .chapters span,
+  .chapters :is([aria-current], :hover) span {
+    width: 100%;
+  }
+  .chapters [aria-current] span {
+    height: 4px;
+  }
+  .aero-panel {
+    bottom: 12%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aero * {
+    transition: none !important;
+  }
+}
+.aero-copy .aero-label {
+  max-width: none;
+  letter-spacing: 0.16em;
+  font-size: 10px;
+}
+.aero.manual .aero-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  height: 100dvh;
+  padding: 0;
+}
+.aero.manual .aero-tools {
+  top: calc(var(--bar) + 10px);
+}
+.aero.manual .aero-bottom {
+  bottom: 10%;
+}
+.home-stage {
+  --bar: 88px;
+}
+@media (max-width: 767px) {
+  .home-stage {
+    --bar: 69px;
+  }
+  .aero.manual .aero-bottom {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  .aero.manual .aero-panel {
+    bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+}
+.home-stage.aero {
+  --bar: 0px;
+}
+.home-stage .aero-stage {
+  height: 100svh;
+  min-height: 615px;
+}
+.home-stage .aero-shade {
+  background:
+    linear-gradient(180deg, #061a15de, transparent 28%),
+    linear-gradient(90deg, #071e18ea, transparent 68%),
+    linear-gradient(0deg, #061b16ac, transparent 26%);
+}
+.home-stage .aero-copy {
+  bottom: 16%;
+  max-width: 57vw;
+}
+.home-stage .aero-copy h1 {
+  font-size: clamp(52px, 5.6vw, 100px);
+  line-height: 1.01;
+  margin-block: 24px;
+  letter-spacing: -0.04em;
+}
+.home-stage h1 em {
+  color: #f1d8a6;
+  font-weight: 500;
+}
+.home-stage .aero-actions {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 10px 14px;
+}
+.home-stage .aero-actions > :nth-child(n + 3) {
+  border: none;
+  background: none;
+  color: white;
+  padding: 0;
+  justify-content: flex-start;
+  font-weight: 500;
+}
+.home-stage .aero-actions > :nth-child(n + 3):hover {
+  color: #efd49c;
+}
+.home-stage .loading-scene {
+  top: 16%;
+}
+.aero.film,
+.aero:not(.home-stage) {
+  --bar: 81px;
+}
+.aero.manual .aero-tools {
+  top: 4%;
+}
+.aero-tools :is(button, select) {
+  background: #0d241bec;
+  border-color: #ffffff30;
+}
+@media (max-width: 767px) {
+  .aero:not(.home-stage) {
+    --bar: 69px;
+  }
+  .home-stage .aero-stage {
+    height: calc(100svh - 60px);
+    min-height: 620px;
+  }
+  .home-stage .aero-shade {
+    background: linear-gradient(
+      180deg,
+      #061a15f2,
+      transparent 24%,
+      #071d1710 33%,
+      #081f19ea 78%,
+      #081f19
+    );
+  }
+  .home-stage .aero-copy {
+    max-width: 90%;
+    bottom: 11%;
+  }
+  .home-stage .aero-copy h1 {
+    font-size: clamp(39px, 9.7vw, 60px);
+    margin: 14px 0;
+  }
+  .home-stage .aero-actions {
+    gap: 2px 10px;
+  }
+  .home-stage .aero-actions > :nth-child(-n + 2) {
+    justify-content: center;
+    padding-inline: 14px;
+  }
+  .home-stage .aero-bottom span {
+    display: none;
+  }
+  .home-stage .aero-bottom {
+    bottom: 3%;
+  }
+}
+
+.home-stage h1 em {
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .home-stage .aero-copy {
+    max-width: 49vw;
+  }
+  .home-stage .aero-copy h1 {
+    font-size: clamp(48px, 5.2vw, 92px);
+  }
+  .home-stage h1 em {
+    display: block;
+  }
+}
+@media (max-width: 767px) {
+  .home-stage .aero-copy h1 {
+    font-size: clamp(36px, 9vw, 54px);
+  }
+  .home-stage h1 em {
+    display: block;
+  }
+}
+
+@media(max-width:767px){.home-stage .aero-copy{bottom:10%}}
+.aero.manual .aero-stage{z-index:70}
