@@ -1,11 +1,11 @@
-﻿import fs from "node:fs/promises";
+import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 
 const manifest = {};
 for (const phase of ["day", "night"]) {
-  const source = path.join("public/frames", phase);
+  const source = path.join("../model-source/cinema-frames", phase);
   const output = path.join("public/cinema", phase);
   await fs.mkdir(output, { recursive: true });
   const entries = (await fs.readdir(source))
@@ -53,8 +53,8 @@ for (const phase of ["day", "night"]) {
       sizes.push(680);
     for (const width of sizes) {
       await sharp(raw, { raw: info })
-        .resize({ width, withoutEnlargement: true })
-        .webp({ quality: 76, effort: 2 })
+        .resize({ width, height: width === 680 ? 680 : undefined, fit: "cover", withoutEnlargement: true })
+        .webp({ quality: frames.length === 0 ? 94 : 86, smartSubsample: true })
         .toFile(path.join(output, number + "-" + width + ".webp"));
     }
     frames.push({ number, mobile: sizes.length === 2 });

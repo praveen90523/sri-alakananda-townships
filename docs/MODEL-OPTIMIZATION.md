@@ -1,6 +1,6 @@
 # Phase 13 and 18 model audit
 
-Blender 5.3.1 opened frontend/public/model/Aero-Connect-Phase-11.blend in background mode with script auto-execution disabled. Its five scenes include multiple versions of the project. Exporting all scenes yielded 64 plot nodes. The active Aero WEB.001 scene matched the supplied report.
+Blender 5.3.1 opened model-source/aero-phases/Aero-Connect-Phase-11.blend in background mode with script auto-execution disabled. Its five scenes include multiple versions of the project. Exporting all scenes yielded 64 plot nodes. The active Aero WEB.001 scene matched the supplied report.
 
 The export used GLB, active scene only, Y up, scene animation sampling every five frames. The 900-frame source produced clips of about 29.87 seconds. Sampling trades temporal precision for size. The Blender files remain unchanged.
 

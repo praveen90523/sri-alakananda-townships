@@ -43,7 +43,7 @@ export default function Cinema({ opening = false }: { opening?: boolean }) {
     const mm = gsap.matchMedia();
     mm.add(
       {
-        mobile: "(max-width: 700px)",
+        mobile: "(max-width: 700px) and (orientation: portrait)",
         reduced: "(prefers-reduced-motion: reduce)",
         all: "all",
       },
@@ -67,7 +67,8 @@ export default function Cinema({ opening = false }: { opening?: boolean }) {
         const cache = new Map<number, HTMLImageElement>();
         const pending = new Set<number>();
         const failed = new Set<number>();
-        const radius = mobile ? 2 : 4;
+        const radius = mobile ? 4 : 6;
+        let paint = 0;
         let target = 0,
           direction = 1,
           shown = -1,
@@ -101,11 +102,18 @@ export default function Cinema({ opening = false }: { opening?: boolean }) {
           canvas.style.opacity = "1";
           canvas.dataset.frame = String(frames[nearest]);
         };
+        const scheduleDraw = () => {
+          if (paint) return;
+          paint = requestAnimationFrame(() => {
+            paint = 0;
+            draw();
+          });
+        };
         const fill = () => {
           if (!active || disposed) return;
           const nearby = [target];
-          for (let i = 1; i <= radius; i++)
-            nearby.push(target + direction * i, target - direction * i);
+          for (let i = 1; i <= radius; i++) nearby.push(target + direction * i);
+          nearby.push(target - direction, target - direction * 2);
           const wanted = nearby.filter((i) => i >= 0 && i < frames.length);
           for (const i of cache.keys())
             if (!wanted.includes(i) && i !== shown) cache.delete(i);
@@ -115,7 +123,7 @@ export default function Cinema({ opening = false }: { opening?: boolean }) {
             : 1;
           progress.hidden = progress.value === 1;
           for (const i of usable) {
-            if (pending.size >= 2) break;
+            if (pending.size >= (mobile ? 3 : 4)) break;
             if (pending.has(i) || cache.has(i)) continue;
             pending.add(i);
             const img = new window.Image();
@@ -176,12 +184,13 @@ export default function Cinema({ opening = false }: { opening?: boolean }) {
             if (next === target) return;
             direction = next > target ? 1 : -1;
             target = next;
-            draw();
+            scheduleDraw();
             fill();
           },
         });
         return () => {
           disposed = true;
+          cancelAnimationFrame(paint);
           trigger.kill();
           size.disconnect();
           visibility.disconnect();
@@ -205,7 +214,7 @@ export default function Cinema({ opening = false }: { opening?: boolean }) {
       <div className="film-screen">
         <picture>
           <source
-            media="(max-width:700px)"
+            media="(max-width:700px) and (orientation:portrait)"
             srcSet={frameUrl(phase, manifest[phase].mobile[0], true)}
           />
           {/* The poster also serves readers with motion or data-saving preferences. */}
